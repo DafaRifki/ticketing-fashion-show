@@ -10,7 +10,18 @@ async function postAction(payload) {
   });
 
   if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
+    let errorBody;
+    try {
+      errorBody = await res.json();
+    } catch {
+      errorBody = {};
+    }
+    throw new Error(
+      JSON.stringify({
+        kode: errorBody.kode || "SERVER",
+        pesan: errorBody.pesan || `HTTP ${res.status}`,
+      }),
+    );
   }
 
   return res.json();

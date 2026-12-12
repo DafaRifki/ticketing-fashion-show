@@ -25,7 +25,10 @@ export default function Scanner({ onVerifikasi, onTutup }) {
 
   const prosesKode = useCallback(
     async (kode) => {
-      const bersih = String(kode ?? "").trim();
+      const bersih = String(kode ?? "")
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, "");
       if (!bersih || mengunciRef.current) return;
       mengunciRef.current = true;
       setMemproses(true);
@@ -34,14 +37,15 @@ export default function Scanner({ onVerifikasi, onTutup }) {
       try {
         const res = await onVerifikasi({ qr_token: bersih });
         setHasil(res);
-      } catch {
+      } catch (err) {
         setHasil({
           ok: false,
           hasil: "ERROR",
-          pesan: "Gagal menghubungi server untuk verifikasi.",
+          pesan: err?.pesan || "Gagal menghubungi server untuk verifikasi.",
         });
       } finally {
         setMemproses(false);
+        mengunciRef.current = false;
       }
     },
     [hentikanKamera, onVerifikasi],
