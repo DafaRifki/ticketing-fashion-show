@@ -13,7 +13,7 @@ const BATCH_EMAIL = 10;
 const SESI_JAM = 12;
 const JEDA_EMAIL_MS = 600;
 const BATAS_KIRIM_MS = 22000; // waitUntil di Workers dibatasi 30 detik
-const DATA_ACARA_FINAL = false; // ubah true hanya setelah data resmi diverifikasi
+const DATA_ACARA_FINAL = true; // ubah true hanya setelah data resmi diverifikasi
 
 // Data acara sementara. Ganti dengan data resmi sebelum mengaktifkan PRODUKSI.
 const EVENT = {
