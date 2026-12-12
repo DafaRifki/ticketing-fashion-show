@@ -10,12 +10,13 @@ CREATE TABLE IF NOT EXISTS tamu (
   waktu_hadir  TEXT NOT NULL DEFAULT '',
   qr_token     TEXT NOT NULL UNIQUE,
   status_email TEXT NOT NULL DEFAULT 'Antri',
-  created_at   TEXT NOT NULL DEFAULT (datetime('now','+7 hours'))
+  created_at   TEXT NOT NULL DEFAULT (datetime('now','+7 hours')),
+  deleted_at   TEXT DEFAULT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_tamu_status_email ON tamu (status_email);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_tamu_email_pemesan
-  ON tamu (lower(email)) WHERE peran = 'Pemesan';
+  ON tamu (lower(email)) WHERE peran = 'Pemesan' AND deleted_at IS NULL;
 
 CREATE TABLE IF NOT EXISTS admin (
   username   TEXT PRIMARY KEY,

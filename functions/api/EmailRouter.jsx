@@ -51,6 +51,7 @@ export async function onRequestPost(context) {
       verifikasi: verifikasi_,
       updateKategori: updateKategori_,
       kirimUlang: kirimUlang_,
+      hapusTiket: hapusTiket_,
     };
     if (Object.hasOwn(aksiAdmin, d.action)) {
       const user = await cekSesi_(d.sesi, env);
@@ -193,7 +194,9 @@ async function login_(d, env) {
 
 // ===== Publik =====
 async function jumlahTamu_(env) {
-  return env.DB.prepare("SELECT COUNT(*) AS n FROM tamu").first("n");
+  return env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM tamu WHERE deleted_at IS NULL",
+  ).first("n");
 }
 
 async function cekKuota_(env) {
@@ -278,7 +281,7 @@ async function simpan_(env, orang) {
   const penuh = cekSisa_(n, jumlah);
   if (penuh) return penuh;
   const sudah = await env.DB.prepare(
-    "SELECT 1 FROM tamu WHERE peran = 'Pemesan' AND lower(email) = ?",
+    "SELECT 1 FROM tamu WHERE peran = 'Pemesan' AND lower(email) = ? AND deleted_at IS NULL",
   )
     .bind(orang[0].email)
     .first();
@@ -299,7 +302,7 @@ async function simpan_(env, orang) {
        json_extract(j.value, '$.peran'), json_extract(j.value, '$.nama'),
        json_extract(j.value, '$.email'), json_extract(j.value, '$.token'), ?2
      FROM json_each(?1) AS j
-     WHERE (SELECT COUNT(*) FROM tamu) + ?3 <= ?4
+     WHERE (SELECT COUNT(*) FROM tamu WHERE deleted_at IS NULL) + ?3 <= ?4
      ORDER BY j.key`,
   ).bind(data, now, jumlah, KUOTA_TOTAL);
 
@@ -402,7 +405,7 @@ async function kirimAntrian_(env) {
     const filter = mode === "TEST" ? "AND lower(trim(email)) = ?1" : "";
     let q = env.DB.prepare(
       `SELECT id, id_kursi, peran, nama, email, qr_token FROM tamu
-       WHERE status_email IN ('Antri', 'Gagal') ${filter}
+       WHERE status_email IN ('Antri', 'Gagal') AND deleted_at IS NULL ${filter}
        ORDER BY status_email = 'Gagal', id LIMIT ${BATCH_EMAIL}`,
     );
     if (mode === "TEST") q = q.bind(emailTest);
@@ -510,7 +513,8 @@ async function getData_(_d, context) {
   // qr_token sengaja tidak dikirim
   const { results } = await context.env.DB.prepare(
     `SELECT id_kursi, group_id, peran, nama, email, kategori, status_hadir,
-            waktu_hadir, status_email, created_at FROM tamu ORDER BY id`,
+            waktu_hadir, status_email, created_at FROM tamu
+     WHERE deleted_at IS NULL ORDER BY id`,
   ).all();
   // Pengganti trigger 10 menit: sisa antrean diproses saat panel memuat data.
   jadwalkanKirim_(context);
@@ -527,13 +531,13 @@ async function verifikasi_(d, { env }) {
   const now = sekarang_();
   const ubah = await env.DB.prepare(
     `UPDATE tamu SET status_hadir = 'Hadir', waktu_hadir = ?1
-     WHERE ${kolom} = ?2 AND status_hadir <> 'Hadir'`,
+     WHERE ${kolom} = ?2 AND status_hadir <> 'Hadir' AND deleted_at IS NULL`,
   )
     .bind(now, nilai)
     .run();
 
   const r = await env.DB.prepare(
-    `SELECT id_kursi, nama, kategori, waktu_hadir FROM tamu WHERE ${kolom} = ?`,
+    `SELECT id_kursi, nama, kategori, waktu_hadir FROM tamu WHERE ${kolom} = ? AND deleted_at IS NULL`,
   )
     .bind(nilai)
     .first();
@@ -550,7 +554,7 @@ async function updateKategori_(d, { env }) {
   if (kat !== "VIP" && kat !== "Umum")
     return gagal_("INPUT_TIDAK_VALID", "Kategori tidak valid");
   const res = await env.DB.prepare(
-    "UPDATE tamu SET kategori = ? WHERE id_kursi = ?",
+    "UPDATE tamu SET kategori = ? WHERE id_kursi = ? AND deleted_at IS NULL",
   )
     .bind(kat, bersih_(d.id_kursi))
     .run();
@@ -566,7 +570,7 @@ async function kirimUlang_(d, context) {
   }
   const res = await context.env.DB.prepare(
     `UPDATE tamu SET status_email = 'Antri', email = COALESCE(NULLIF(?1, ''), email)
-     WHERE id_kursi = ?2`,
+     WHERE id_kursi = ?2 AND deleted_at IS NULL`,
   )
     .bind(baru, bersih_(d.id_kursi))
     .run();
@@ -574,4 +578,15 @@ async function kirimUlang_(d, context) {
     return gagal_("TIDAK_DITEMUKAN", "Tiket tidak ditemukan");
   jadwalkanKirim_(context);
   return { ok: true };
+}
+
+async function hapusTiket_(d, { env }) {
+  const res = await env.DB.prepare(
+    "UPDATE tamu SET deleted_at = ?1 WHERE id_kursi = ?2 AND deleted_at IS NULL",
+  )
+    .bind(sekarang_(), bersih_(d.id_kursi))
+    .run();
+  return res.meta.changes
+    ? { ok: true }
+    : gagal_("TIDAK_DITEMUKAN", "Tiket tidak ditemukan");
 }

@@ -78,3 +78,11 @@ export async function kirimUlang(sesi, { id_kursi, email_baru }) {
     ...(email_baru ? { email_baru } : {}),
   });
 }
+
+export async function hapusTiket(sesi, { id_kursi }) {
+  return postAction({
+    action: "hapusTiket",
+    sesi,
+    id_kursi,
+  });
+}
