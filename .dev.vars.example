@@ -1,0 +1,5 @@
+SESSION_SECRET=isi-teks-acak-minimal-32-karakter
+RESEND_API_KEY=re_xxxxxxxx
+SENDER_EMAIL=onboarding@resend.dev
+MODE_EMAIL=TEST
+EMAIL_TEST=dafarifki968@gmail.com
