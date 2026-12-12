@@ -8,6 +8,7 @@ const PETA_ERROR = {
   TERLALU_CEPAT: "Tunggu sebentar sebelum mengirim pendaftaran lagi.",
   EMAIL_SUDAH_TERDAFTAR: "Email pemesan ini sudah terdaftar sebelumnya.",
   TIDAK_DITEMUKAN: "Data tiket tidak ditemukan.",
+  TIDAK_VALID: "Kode tiket tidak valid atau tidak ditemukan.",
 };
 
 export function ambilPesanError(res, fallback = "Terjadi kesalahan.") {

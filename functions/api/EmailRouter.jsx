@@ -13,7 +13,7 @@ const BATCH_EMAIL = 10;
 const SESI_JAM = 12;
 const JEDA_EMAIL_MS = 600;
 const BATAS_KIRIM_MS = 22000; // waitUntil di Workers dibatasi 30 detik
-const DATA_ACARA_FINAL = true; // ubah true hanya setelah data resmi diverifikasi
+const DATA_ACARA_FINAL = false; // ubah true hanya setelah data resmi diverifikasi
 
 // Data acara sementara. Ganti dengan data resmi sebelum mengaktifkan PRODUKSI.
 const EVENT = {
@@ -526,7 +526,12 @@ async function verifikasi_(d, { env }) {
   if (d.qr_token)
     [kolom, nilai] = ["qr_token", bersih_(d.qr_token).toUpperCase()];
   else if (d.id_kursi) [kolom, nilai] = ["id_kursi", bersih_(d.id_kursi)];
-  else return { ok: true, hasil: "TIDAK_VALID" };
+  else
+    return {
+      ok: true,
+      hasil: "TIDAK_VALID",
+      pesan: "Kode tiket tidak valid atau tidak ditemukan.",
+    };
 
   const now = sekarang_();
   const ubah = await env.DB.prepare(
@@ -541,7 +546,12 @@ async function verifikasi_(d, { env }) {
   )
     .bind(nilai)
     .first();
-  if (!r) return { ok: true, hasil: "TIDAK_VALID" };
+  if (!r)
+    return {
+      ok: true,
+      hasil: "TIDAK_VALID",
+      pesan: "Kode tiket tidak valid atau tidak ditemukan.",
+    };
   return {
     ok: true,
     ...r,
