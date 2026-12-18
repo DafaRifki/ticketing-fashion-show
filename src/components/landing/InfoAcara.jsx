@@ -1,35 +1,67 @@
 import { EVENT_CONFIG } from "../../config/event";
 
 export default function InfoAcara() {
-  const baris = [
-    { label: "TANGGAL", nilai: EVENT_CONFIG.tanggal },
-    { label: "JAM", nilai: EVENT_CONFIG.jam },
-    { label: "VENUE", nilai: EVENT_CONFIG.venue },
-    { label: "ALAMAT", nilai: EVENT_CONFIG.alamat },
-    { label: "KONTAK", nilai: EVENT_CONFIG.kontak },
-  ];
+  const jamAcara =
+    EVENT_CONFIG.jam || EVENT_CONFIG.pukul || EVENT_CONFIG.waktu || "";
+  const lokasiAcara =
+    EVENT_CONFIG.lokasi ||
+    EVENT_CONFIG.tempat ||
+    EVENT_CONFIG.venue ||
+    EVENT_CONFIG.gedung ||
+    "";
 
   return (
-    <section aria-labelledby="info-acara-heading">
-      <h2
-        id="info-acara-heading"
-        className="mb-6 text-xs font-semibold tracking-[0.22em] uppercase text-[#4F4A41]">
-        Informasi Acara
-      </h2>
-      <dl className="divide-y divide-[#C9C3B5] border-y border-[#111111]">
-        {baris.map((item) => (
-          <div
-            key={item.label}
-            className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-4">
-            <dt className="text-xs tracking-[0.18em] uppercase text-[#4F4A41] sm:col-span-4">
-              {item.label}
-            </dt>
-            <dd className="text-sm font-medium leading-relaxed text-[#111111] sm:col-span-8 sm:text-base">
-              {item.nilai}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <div className="space-y-6">
+      <div>
+        <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#6E685C] sm:text-xs">
+          Informasi Acara
+        </span>
+        <h2 className="font-editorial mt-1 text-2xl font-normal text-[#111111] sm:text-3xl">
+          Waktu &amp; Tempat
+        </h2>
+      </div>
+
+      <div className="divide-y divide-[#111111]/15 border-y border-[#111111]/15">
+        {/* Baris 1: Tanggal & Waktu */}
+        <div className="py-4">
+          <span className="block text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6E685C]">
+            Tanggal &amp; Waktu
+          </span>
+          <p className="font-editorial mt-1.5 text-lg text-[#111111] sm:text-xl">
+            {EVENT_CONFIG.tanggal}
+          </p>
+          {jamAcara && (
+            <p className="mt-1 font-mono text-xs font-medium text-[#4F4A41] sm:text-sm">
+              Pukul {jamAcara} — Selesai
+            </p>
+          )}
+        </div>
+
+        {/* Baris 2: Lokasi */}
+        <div className="py-4">
+          <span className="block text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6E685C]">
+            Lokasi Peragaan
+          </span>
+          {lokasiAcara && (
+            <p className="font-editorial mt-1.5 text-lg text-[#111111] sm:text-xl">
+              {lokasiAcara}
+            </p>
+          )}
+          <p className="mt-1 text-xs leading-relaxed text-[#4F4A41] sm:text-sm">
+            {EVENT_CONFIG.alamat}
+          </p>
+        </div>
+
+        {/* Baris 3: Narahubung */}
+        <div className="py-4">
+          <span className="block text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6E685C]">
+            Narahubung Panitia
+          </span>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#111111] sm:text-sm">
+            {EVENT_CONFIG.kontak}
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }
