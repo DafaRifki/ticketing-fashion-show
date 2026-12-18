@@ -10,7 +10,7 @@ export const EVENT_CONFIG = {
   venue: "Universitas Ibn Khaldun (UIKA) Bogor",
   alamat: "Jl. KH. Sholeh Iskandar Km. 2, Kedungbadak, Kota Bogor",
   kontak: "Panitia Rancakarya Mode · 081234567890 · panitia@rancakaryamode.id",
-heroImage: "/Logo Acara (1).jpg",
+heroImage: "/Logo Acara.png",
   rundown: [
     { jam: "18.00", acara: "Registrasi ulang & pemindaian QR tamu" },
     { jam: "18.30", acara: "Pembukaan pintu aula utama & sesi foto" },
@@ -20,8 +20,8 @@ heroImage: "/Logo Acara (1).jpg",
   ],
   sponsors: [
     { nama: "Universitas Ibn Khaldun Bogor", logo: "/Logo UIKA .png" },
-    { nama: "FKIP UIKA Bogor", logo: "/Logo Fkip.jpg" },
-    { nama: "PVDF UIKA Bogor", logo: "/Logo Pvdf.jpg" },
+    { nama: "FKIP UIKA Bogor", logo: "/Logo Fkip.png" },
+    { nama: "PVDF UIKA Bogor", logo: "/Logo Pvdf.png" },
     { nama: "Sponsor Acara", logo: "" },
   ],
 };

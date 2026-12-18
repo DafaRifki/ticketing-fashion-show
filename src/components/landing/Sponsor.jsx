@@ -3,13 +3,17 @@ import { EVENT_CONFIG } from "../../config/event";
 function getUkuranLogo(nama = "") {
   const key = nama.toLowerCase();
 
+  // Urutan penting: cek "fkip" dan "pvdf" dulu sebelum "uika"
   if (key.includes("fkip")) {
     return "h-20 sm:h-24 max-w-[180px]";
   }
   if (key.includes("pvdf")) {
-    return "h-16 sm:h-20 max-w-[210px]";
+    return "h-16 sm:h-20 max-w-[210px] sm:max-w-[260px]";
   }
-  return "h-16 sm:h-20 max-w-[160px]";
+  if (key.includes("uika")) {
+    return "h-16 sm:h-20 max-w-[160px]";
+  }
+  return "h-14 sm:h-16 max-w-[160px]";
 }
 
 export default function Sponsor() {
@@ -40,7 +44,7 @@ export default function Sponsor() {
                 src={sp.logo}
                 alt={sp.nama}
                 title={sp.nama}
-                className={`w-auto object-contain brightness-105 contrast-125 mix-blend-multiply ${getUkuranLogo(sp.nama)}`}
+                className={`w-auto object-contain ${getUkuranLogo(sp.nama)}`}
               />
             </div>
           ))}

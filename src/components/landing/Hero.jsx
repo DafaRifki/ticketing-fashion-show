@@ -28,18 +28,21 @@ export default function Hero({ kuota, loadingKuota, errorKuota }) {
         aria-label="Navigasi Utama"
         className={`fixed top-0 left-0 right-0 z-50 text-[#F4F1EA] transition-all duration-300 ${
           scrolled
-            ? "bg-[#10192B]/85 backdrop-blur-md shadow-lg"
+            ? "border-b border-[#E2C15A]/40 bg-[#10192B]/85 backdrop-blur-md shadow-lg"
             : "bg-transparent"
         }`}>
         <div className="mx-auto max-w-7xl px-4 sm:px-12">
-          <div className="flex items-center justify-between gap-3 border-b border-[#E2C15A]/40 py-3.5">
+          <div
+            className={`flex items-center justify-between gap-3 py-3.5 ${
+              scrolled ? "" : "border-b border-[#E2C15A]/40"
+            }`}>
             {/* KIRI: Logo Acara Utama + Nama Acara */}
             <a href="#top" className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-white p-1 shadow-sm ring-1 ring-[#F3C623]/80">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-[#10192B] shadow-sm ring-1 ring-[#F3C623]/80">
                 <img
-                  src={EVENT_CONFIG.heroImage || "/Logo Acara (1).jpg"}
+                  src={EVENT_CONFIG.heroImage || "/logo-acara.png"}
                   alt={`Logo ${EVENT_CONFIG.nama}`}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full translate-y-[12%] scale-[2.4] object-contain brightness-0 invert"
                 />
               </div>
               <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F4F1EA] sm:text-xs sm:tracking-[0.2em]">
@@ -47,38 +50,11 @@ export default function Hero({ kuota, loadingKuota, errorKuota }) {
               </span>
             </a>
 
-            {/* KANAN: Logo Pendukung Kecil + Info Singkat + CTA */}
+            {/* KANAN: Info Singkat */}
             <div className="flex items-center gap-3 sm:gap-6 text-sm">
-              {/* Logo Pendukung Berukuran Kecil & Subtil */}
-              <div
-                aria-label="Logo Penyelenggara dan Pendukung"
-                className="flex items-center gap-1.5 rounded bg-white/80 px-2 py-1 opacity-80 transition-opacity hover:opacity-100">
-                <img
-                  src="/Logo UIKA .png"
-                  alt="Logo UIKA"
-                  className="h-3.5 w-auto object-contain sm:h-4"
-                />
-                <img
-                  src="/Logo Fkip.jpg"
-                  alt="Logo FKIP"
-                  className="h-3.5 w-auto object-contain sm:h-4"
-                />
-                <img
-                  src="/Logo Pvdf.jpg"
-                  alt="Logo PVDF"
-                  className="h-3.5 w-auto object-contain sm:h-4"
-                />
-              </div>
-
-              <span className="hidden text-[#CFC9BC] lg:inline">
+              <span className="hidden font-editorial text-base font-normal tracking-[0.01em] text-[#F4F1EA] lg:inline">
                 {EVENT_CONFIG.tanggal} · {EVENT_CONFIG.kota}
               </span>
-
-              <a
-                href="#daftar"
-                className="shrink-0 font-medium text-[#F3C623] underline underline-offset-4 hover:text-[#ffe066]">
-                Daftar
-              </a>
             </div>
           </div>
         </div>
@@ -87,7 +63,7 @@ export default function Hero({ kuota, loadingKuota, errorKuota }) {
       {/* 2. HERO STICKY + PARALLAX BATIK MEGAMENDUNG */}
       <header
         id="top"
-        className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#10192B] pt-20 text-[#F4F1EA] md:sticky md:top-0 md:z-10">
+        className="relative flex min-h-screen items-center overflow-hidden bg-[#10192B] pt-20 text-[#F4F1EA] md:sticky md:top-0 md:z-10">
         {/* Background Batik Megamendung */}
         <div
           ref={heroBgRef}
@@ -96,43 +72,45 @@ export default function Hero({ kuota, loadingKuota, errorKuota }) {
           style={{ backgroundImage: "url('/megamendung_bg.jpeg')" }}
         />
 
-        {/* Feather Scrim Gradient */}
+        {/* Feather Scrim Gradient (sisi kiri sedikit lebih pekat agar tema tajam) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(16,25,43,0.90) 0%, rgba(16,25,43,0.74) 44%, rgba(16,25,43,0.36) 76%, rgba(16,25,43,0.24) 100%), linear-gradient(180deg, rgba(16,25,43,0.55) 0%, rgba(16,25,43,0.08) 32%, rgba(16,25,43,0.38) 100%)",
+              "linear-gradient(90deg, rgba(16,25,43,0.92) 0%, rgba(16,25,43,0.82) 46%, rgba(16,25,43,0.38) 76%, rgba(16,25,43,0.24) 100%), linear-gradient(180deg, rgba(16,25,43,0.82) 0%, rgba(16,25,43,0.45) 14%, rgba(16,25,43,0.08) 36%, rgba(16,25,43,0.38) 100%)",
           }}
         />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-12 sm:px-12 sm:py-16">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.12fr_1.08fr]">
-            {/* KIRI: Judul, Tema, Deskripsi, & Tombol Daftar */}
-            <div className="flex flex-col justify-between gap-10">
-              <div>
-                <p className="mb-3 text-xs font-semibold tracking-[0.22em] uppercase text-[#F3C623]">
-                  Tema: “{EVENT_CONFIG.subjudul}”
+            {/* KIRI: Judul, Tema (Opsi 1), Deskripsi, & Tombol Daftar */}
+            <div className="flex flex-col justify-center gap-7 sm:gap-8">
+              <h1
+                className="font-editorial text-5xl leading-[1.04] font-normal italic tracking-[-0.01em] text-[#F4F1EA] sm:text-7xl lg:text-[92px]"
+                style={{
+                  textShadow: "0 6px 32px rgba(10, 15, 28, 0.65)",
+                }}>
+                Rancakarya
+                <br />
+                Mode UIKA
+              </h1>
+
+              {/* Highlight Tema — Opsi 1 (Garis Vertikal Editorial) */}
+              <div className="border-l-2 border-[#F3C623] py-0.5 pl-4">
+                <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#CFC9BC]">
+                  Tema Utama
                 </p>
-                <h1
-                  className="text-5xl leading-[0.94] font-normal tracking-tight text-[#F4F1EA] sm:text-7xl lg:text-[92px]"
-                  style={{
-                    fontFamily: '"Bodoni Moda", Georgia, serif',
-                    textShadow: "0 6px 32px rgba(10, 15, 28, 0.65)",
-                  }}>
-                  Rancakarya
-                  <br />
-                  Mode UIKA
-                </h1>
+                <p className="mt-1 font-editorial text-[28px] leading-tight font-normal italic text-[#F3C623] sm:text-[34px]">
+                  “{EVENT_CONFIG.subjudul}”
+                </p>
               </div>
 
               <div className="flex max-w-lg flex-col gap-6">
                 <p className="text-base leading-relaxed text-[#EAE4D7] sm:text-[17px]">
-                  <strong>{EVENT_CONFIG.nama}</strong> mengusung tema{" "}
-                  <em>“{EVENT_CONFIG.subjudul}”</em>—perwujudan proses
-                  pembentukan diri, pendewasaan, dan perjalanan kreatif
-                  mahasiswa dalam menciptakan karya busana bernilai estetika,
-                  karakter, dan makna.
+                  Perwujudan proses pembentukan diri, pendewasaan, dan
+                  perjalanan kreatif mahasiswa dalam menciptakan karya busana
+                  bernilai estetika, karakter, dan makna.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-5">
@@ -154,32 +132,35 @@ export default function Hero({ kuota, loadingKuota, errorKuota }) {
               </div>
             </div>
 
-            {/* KANAN: HERO SPOTLIGHT LOGO ACARA UTAMA */}
-            <div className="relative flex min-h-[380px] flex-col items-center justify-center border border-[#F3C623]/75 bg-[#10192B]/80 p-7 text-center shadow-[0_28px_70px_rgba(8,12,24,0.75)] backdrop-blur-md sm:min-h-[480px] sm:p-10">
-              {/* Ambient Gold Glow di belakang logo */}
+            {/* KANAN: HERO SPOTLIGHT LOGO ACARA UTAMA (PADDING & TENGAH RATA) */}
+            <div className="relative flex min-h-[380px] flex-col items-center justify-between overflow-hidden border border-[#F3C623]/75 bg-[#10192B]/80 p-7 text-center shadow-[0_28px_70px_rgba(8,12,24,0.75)] backdrop-blur-md sm:min-h-[480px] sm:p-10">
+              {/* Ambient Gold Glow tepat di tengah kartu */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#F3C623]/15 blur-3xl"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F3C623]/15 blur-3xl"
               />
 
-              <span className="relative mb-4 inline-block border border-[#F3C623]/50 bg-[#F3C623]/10 px-3 py-1 text-[10px] font-semibold tracking-[0.24em] uppercase text-[#F3C623]">
+              <span className="relative z-10 inline-block shrink-0 border border-[#F3C623]/50 bg-[#F3C623]/10 px-3 py-1 text-[10px] font-semibold tracking-[0.24em] uppercase text-[#F3C623]">
                 Official Event
               </span>
 
-              <div className="relative mb-6 flex items-center justify-center rounded-sm bg-white p-5 shadow-[0_12px_36px_rgba(0,0,0,0.35)] ring-2 ring-[#F3C623]/60 sm:p-6">
+              {/* Area tengah otomatis mengisi ruang sisa antara badge & teks bawah */}
+              <div className="relative flex w-full flex-1 items-center justify-center">
                 <img
-                  src={EVENT_CONFIG.heroImage || "/Logo Acara (1).jpg"}
+                  src={EVENT_CONFIG.heroImage || "/logo-acara.png"}
                   alt={`Logo ${EVENT_CONFIG.nama}`}
-                  className="max-h-[270px] w-auto max-w-[280px] object-contain sm:max-h-[340px] sm:max-w-[360px]"
+                  className="pointer-events-none absolute left-1/2 top-1/2 max-h-[270px] w-auto max-w-[280px] -translate-x-1/2 -translate-y-[43%] scale-[1.35] object-contain brightness-0 invert sm:max-h-[340px] sm:max-w-[360px] sm:scale-[1.45]"
                 />
               </div>
 
-              <span className="relative text-xs font-semibold tracking-[0.2em] uppercase text-[#F3C623] sm:text-sm">
-                {EVENT_CONFIG.nama}
-              </span>
-              <span className="relative mt-1 text-[11px] tracking-[0.16em] uppercase text-[#CFC9BC]">
-                {EVENT_CONFIG.subjudul}
-              </span>
+              <div className="relative z-10 flex shrink-0 flex-col items-center">
+                <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#F3C623] sm:text-sm">
+                  {EVENT_CONFIG.nama}
+                </span>
+                <span className="mt-1 text-[11px] tracking-[0.16em] uppercase text-[#CFC9BC]">
+                  {EVENT_CONFIG.subjudul}
+                </span>
+              </div>
             </div>
           </div>
         </div>
