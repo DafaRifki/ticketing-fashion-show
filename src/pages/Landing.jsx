@@ -94,11 +94,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F4F1EA] text-[#111111]">
-      <Hero
-        kuota={kuota}
-        loadingKuota={loadingKuota}
-        errorKuota={errorKuota}
-      />
+      <Hero kuota={kuota} loadingKuota={loadingKuota} errorKuota={errorKuota} />
 
       <main className="relative z-20 bg-[#F4F1EA] shadow-[0_-20px_50px_rgba(8,12,24,0.35)]">
         {/* SECTION 1: Running Text Sponsor (Trust Bar tepat di bawah Hero) */}
@@ -122,7 +118,7 @@ export default function Landing() {
         <section className="relative overflow-hidden bg-[#10192B] text-[#F4F1EA]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[url('/megamendung-bg.jpg')] bg-cover bg-center opacity-35"
+            className="pointer-events-none absolute inset-0 bg-[url('/megamendung_bg.jpeg')] bg-cover bg-center opacity-35"
           />
           <div
             aria-hidden="true"
@@ -171,8 +167,7 @@ export default function Landing() {
                   type="button"
                   onClick={() => setModalDaftarOpen(true)}
                   disabled={sisa <= 0}
-                  className="min-h-[52px] w-full border border-[#F3C623] bg-[#F3C623] px-8 py-4 text-xs font-semibold tracking-[0.18em] uppercase text-[#10192B] shadow-xl transition-transform duration-150 hover:scale-[1.02] hover:bg-[#ffe066] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:text-sm"
-                >
+                  className="min-h-[52px] w-full border border-[#F3C623] bg-[#F3C623] px-8 py-4 text-xs font-semibold tracking-[0.18em] uppercase text-[#10192B] shadow-xl transition-transform duration-150 hover:scale-[1.02] hover:bg-[#ffe066] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:text-sm">
                   {sisa <= 0 ? "Kuota Habis" : "Daftar Tiket Sekarang →"}
                 </button>
               </div>

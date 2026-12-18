@@ -170,7 +170,7 @@ export default function FormDaftar({
       className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-[#060A12]/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
     >
       {/* Kontainer Utama Modal */}
-      <div className="relative flex max-h-[94dvh] w-full max-w-2xl flex-col overflow-hidden border-t border-[#E2C15A]/45 bg-[#10192B] text-[#F4F1EA] shadow-2xl sm:max-h-[90vh] sm:border">
+      <div className="animate-slide-up relative flex max-h-[94dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border-t border-[#E2C15A]/45 bg-[#10192B] text-[#F4F1EA] shadow-2xl sm:max-h-[90vh] sm:animate-none sm:rounded-none sm:border">
         {/* Background Motif Batik Megamendung di dalam kontainer */}
         <div
           aria-hidden="true"
