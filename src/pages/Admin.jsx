@@ -248,64 +248,73 @@ export default function Admin() {
     );
   }
 
+  const notifClass =
+    notif?.tipe === "error"
+      ? "border-[#A63429] bg-[#F9EAE8] text-[#A63429]"
+      : notif?.tipe === "sukses"
+        ? "border-[#1E6B52] bg-[#E6F2EE] text-[#1E6B52]"
+        : "border-[#10192B]/25 bg-[#EFE7D3] text-[#10192B]";
+
   return (
-    <div className="min-h-screen bg-[#F4F1EA] text-[#111111]">
-      <header className="border-b border-[#111111] bg-[#111111] text-[#F4F1EA]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <div className="min-h-screen bg-[#F4F1EA] text-[#10192B]">
+      <header className="border-b-2 border-[#E2C15A] bg-[#10192B] text-[#F4F1EA]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
             <Link
               to="/"
-              className="text-xs tracking-[0.2em] uppercase text-[#CFC9BC] hover:text-[#F4F1EA]">
+              className="text-[11px] tracking-[0.2em] uppercase text-[#CFC9BC] transition-colors hover:text-[#E2C15A]"
+            >
               {EVENT_CONFIG.nama}
             </Link>
-            <h1 className="font-editorial text-2xl font-normal text-[#F4F1EA]">
+            <h1 className="font-editorial text-2xl font-normal leading-snug text-[#F4F1EA]">
               Panel Panitia{" "}
               {username && (
-                <span className="font-sans text-xs tracking-wider uppercase text-[#CFC9BC]">
+                <span className="font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-[#CFC9BC]">
                   · {username}
                 </span>
               )}
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center">
             <button
               type="button"
               onClick={() => setBukaScanner(true)}
-              className="bg-[#C8402F] px-4 py-2 text-xs font-medium tracking-[0.16em] uppercase text-[#F4F1EA] transition-colors hover:bg-[#a83223]">
+              className="col-span-2 bg-[#E2C15A] px-4 py-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#10192B] transition-colors hover:bg-[#ecd074] sm:py-2"
+            >
               Scan QR
             </button>
             <button
               type="button"
               disabled={loading}
               onClick={() => muatData(sesi)}
-              className="border border-[#6A665C] px-4 py-2 text-xs tracking-[0.16em] uppercase text-[#F4F1EA] transition-colors hover:border-[#F4F1EA] disabled:opacity-50">
+              className="border border-[#CFC9BC]/45 px-4 py-2 text-xs font-medium tracking-[0.16em] uppercase text-[#F4F1EA] transition-colors hover:border-[#F4F1EA] disabled:opacity-50"
+            >
               {loading ? "Memuat..." : "Muat ulang"}
             </button>
             <button
               type="button"
               onClick={() => keluar("")}
-              className="border border-[#6A665C] px-4 py-2 text-xs tracking-[0.16em] uppercase text-[#CFC9BC] transition-colors hover:border-[#C8402F] hover:text-[#F4F1EA]">
+              className="border border-[#CFC9BC]/45 px-4 py-2 text-xs font-medium tracking-[0.16em] uppercase text-[#CFC9BC] transition-colors hover:border-[#E2C15A] hover:text-[#F4F1EA]"
+            >
               Keluar
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-8 px-5 py-8 sm:px-8">
+      <main className="mx-auto max-w-6xl space-y-6 px-5 py-7 sm:space-y-7 sm:px-8 sm:py-8">
         {notif && (
           <div
             role="status"
-            className={`flex items-center justify-between gap-4 border px-4 py-3 text-sm ${
-              notif.tipe === "error"
-                ? "border-[#C8402F] bg-[#C8402F]/10 text-[#C8402F]"
-                : "border-[#111111] bg-[#E8E3D7] text-[#111111]"
-            }`}>
+            className={`flex items-center justify-between gap-4 border px-4 py-3 text-sm ${notifClass}`}
+          >
             <span>{notif.teks}</span>
             <button
               type="button"
               onClick={() => setNotif(null)}
-              className="text-xs uppercase tracking-wider underline">
+              className="shrink-0 text-xs font-medium uppercase tracking-wider underline"
+            >
               Tutup
             </button>
           </div>
