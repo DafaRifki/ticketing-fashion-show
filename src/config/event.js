@@ -9,8 +9,9 @@ export const EVENT_CONFIG = {
   jam: "18.30 WIB",
   venue: "Universitas Ibn Khaldun (UIKA) Bogor",
   alamat: "Jl. KH. Sholeh Iskandar Km. 2, Kedungbadak, Kota Bogor",
-  kontak: "Panitia Rancakarya Mode · 081234567890 · panitia@rancakaryamode.id",
-heroImage: "/Logo Acara.png",
+  // kontak: "Panitia Rancakarya Mode · 081234567890 · panitia@rancakaryamode.id",
+  kontak: "Panitia Rancakarya Mode · panitia@rancakaryamode.id",
+  heroImage: "/Logo Acara.png",
   rundown: [
     { jam: "18.00", acara: "Registrasi ulang & pemindaian QR tamu" },
     { jam: "18.30", acara: "Pembukaan pintu aula utama & sesi foto" },
