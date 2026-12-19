@@ -3,18 +3,19 @@ import { EVENT_CONFIG } from "../../config/event";
 function getUkuranLogo(nama = "") {
   const key = nama.toLowerCase();
 
-  // Urutan penting: cek "fkip" dan "pvdf" dulu sebelum "uika"
   if (key.includes("fkip")) {
     return "h-20 sm:h-24 max-w-[180px]";
   }
   if (key.includes("pvdf")) {
-    return "h-16 sm:h-20 max-w-[210px] sm:max-w-[260px]";
+    // Hapus -translate-y dan scale jika file Logo Pvdf.png sudah di-crop ketat
+    return "h-16 sm:h-20 max-w-[210px] sm:max-w-[260px] -translate-y-1.5 sm:-translate-y-2 scale-[1.4] sm:scale-[1.55]";
   }
-  if (key.includes("uika")) {
-    return "h-16 sm:h-20 max-w-[160px]";
+  if (key.includes("uika") || key.includes("ibn khaldun")) {
+    return "h-15 sm:h-[70px] max-w-[184px] translate-y-[4px]";
   }
   return "h-14 sm:h-16 max-w-[160px]";
 }
+
 
 export default function Sponsor() {
   const daftarLogo = EVENT_CONFIG.sponsors.filter((sp) => Boolean(sp.logo));
