@@ -137,8 +137,16 @@ export default function Scanner({ onVerifikasi, onTutup }) {
       role="dialog"
       aria-modal="true"
       aria-label="Pemindai QR Tiket"
-      className="fixed inset-0 z-50 flex flex-col bg-[#111111] text-[#F4F1EA]">
-      <div className="flex items-center justify-between border-b border-[#3A3730] px-5 py-4">
+      className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#10192B] text-[#F4F1EA]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[url('/megamendung_bg.jpeg')] bg-cover bg-center opacity-20"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(16,25,43,0.96),rgba(16,25,43,0.82)),linear-gradient(180deg,rgba(16,25,43,0.35),rgba(16,25,43,0.92))]"
+      />
+      <div className="relative z-10 flex items-center justify-between border-b border-[#E2C15A]/40 bg-[#10192B]/65 px-5 py-4 backdrop-blur-md">
         <span className="text-xs font-semibold tracking-[0.2em] uppercase">
           Pemindai QR Check-In
         </span>
@@ -148,7 +156,7 @@ export default function Scanner({ onVerifikasi, onTutup }) {
             hentikanKamera();
             onTutup();
           }}
-          className="border border-[#6A665C] px-4 py-1.5 text-xs tracking-[0.16em] uppercase text-[#F4F1EA] hover:border-[#F4F1EA]">
+          className="border border-[#CFC9BC]/50 px-4 py-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#F4F1EA] transition-colors hover:border-[#F3C623] hover:text-[#F3C623]">
           Tutup
         </button>
       </div>
@@ -163,24 +171,24 @@ export default function Scanner({ onVerifikasi, onTutup }) {
           }}
         />
       ) : (
-        <div className="flex flex-1 flex-col items-center justify-center gap-6 overflow-y-auto p-5">
-          <div className="relative aspect-square w-full max-w-sm overflow-hidden border border-[#6A665C] bg-black">
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 overflow-y-auto p-5">
+          <div className="relative aspect-square w-full max-w-sm overflow-hidden border border-[#F3C623]/65 bg-[#080E19] shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
             <video
               ref={videoRef}
               playsInline
               muted
               className="h-full w-full object-cover"
             />
-            <div className="pointer-events-none absolute inset-8 border-2 border-[#C8402F]" />
+            <div className="pointer-events-none absolute inset-8 border-2 border-[#F3C623] shadow-[0_0_24px_rgba(243,198,35,0.2)]" />
             {memproses && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/70 text-xs tracking-[0.2em] uppercase">
+              <div className="absolute inset-0 flex items-center justify-center bg-[#10192B]/85 text-xs font-semibold tracking-[0.2em] uppercase text-[#F3C623] backdrop-blur-sm">
                 Memverifikasi...
               </div>
             )}
           </div>
 
           {kameraError && (
-            <p className="max-w-sm border border-[#3A3730] bg-[#1A1916] px-4 py-3 text-center text-xs leading-relaxed text-[#CFC9BC]">
+            <p className="max-w-sm border border-[#E2C15A]/35 bg-[#10192B]/80 px-4 py-3 text-center text-xs leading-relaxed text-[#CFC9BC] backdrop-blur-sm">
               {kameraError}
             </p>
           )}
@@ -193,12 +201,12 @@ export default function Scanner({ onVerifikasi, onTutup }) {
               value={tokenManual}
               onChange={(e) => setTokenManual(e.target.value)}
               placeholder="Atau ketik token QR (mis. Q1A2B3C4D5)"
-              className="flex-1 border border-[#6A665C] bg-transparent px-3.5 py-2.5 font-mono text-sm text-[#F4F1EA] placeholder:text-[#6A665C] focus:border-[#F4F1EA] focus:outline-none"
+              className="min-w-0 flex-1 border border-[#CFC9BC]/40 bg-[#10192B]/75 px-3.5 py-2.5 font-mono text-sm text-[#F4F1EA] placeholder:text-[#8F918F] focus:border-[#F3C623] focus:outline-none"
             />
             <button
               type="submit"
               disabled={memproses || !tokenManual.trim()}
-              className="bg-[#C8402F] px-5 py-2.5 text-xs font-medium tracking-[0.16em] uppercase text-[#F4F1EA] hover:bg-[#a83223] disabled:opacity-50">
+              className="border border-[#F3C623] bg-[#F3C623] px-5 py-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#10192B] transition-colors hover:bg-[#ffe066] disabled:cursor-not-allowed disabled:opacity-50">
               Cek
             </button>
           </form>

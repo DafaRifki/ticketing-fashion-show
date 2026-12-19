@@ -241,29 +241,33 @@ export default function Admin() {
 
   if (!sesi) {
     return (
-      <LoginAdmin
-        onLoginSukses={handleLoginSukses}
-        pesanAwal={pesanLogin}
-      />
+      <LoginAdmin onLoginSukses={handleLoginSukses} pesanAwal={pesanLogin} />
     );
   }
 
   const notifClass =
     notif?.tipe === "error"
-      ? "border-[#A63429] bg-[#F9EAE8] text-[#A63429]"
+      ? "border-[#A63429]/70 bg-[#F8ECE9] text-[#A63429]"
       : notif?.tipe === "sukses"
-        ? "border-[#1E6B52] bg-[#E6F2EE] text-[#1E6B52]"
+        ? "border-[#267457] bg-[#E8F1EC] text-[#267457]"
         : "border-[#10192B]/25 bg-[#EFE7D3] text-[#10192B]";
 
   return (
     <div className="min-h-screen bg-[#F4F1EA] text-[#10192B]">
-      <header className="border-b-2 border-[#E2C15A] bg-[#10192B] text-[#F4F1EA]">
+      <header className="relative isolate overflow-hidden border-b-2 border-[#F3C623]/80 bg-[#10192B] text-[#F4F1EA]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[url('/megamendung_bg.jpeg')] bg-cover bg-center opacity-25"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(16,25,43,0.96),rgba(16,25,43,0.78)),linear-gradient(180deg,rgba(16,25,43,0.35),rgba(16,25,43,0.88))]"
+        />
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
             <Link
               to="/"
-              className="text-[11px] tracking-[0.2em] uppercase text-[#CFC9BC] transition-colors hover:text-[#E2C15A]"
-            >
+              className="text-[11px] tracking-[0.2em] uppercase text-[#CFC9BC] transition-colors hover:text-[#F3C623]">
               {EVENT_CONFIG.nama}
             </Link>
             <h1 className="font-editorial text-2xl font-normal leading-snug text-[#F4F1EA]">
@@ -280,23 +284,20 @@ export default function Admin() {
             <button
               type="button"
               onClick={() => setBukaScanner(true)}
-              className="col-span-2 bg-[#E2C15A] px-4 py-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#10192B] transition-colors hover:bg-[#ecd074] sm:py-2"
-            >
+              className="col-span-2 border border-[#F3C623] bg-[#F3C623] px-4 py-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#10192B] transition-colors hover:bg-[#ffe066] sm:py-2">
               Scan QR
             </button>
             <button
               type="button"
               disabled={loading}
               onClick={() => muatData(sesi)}
-              className="border border-[#CFC9BC]/45 px-4 py-2 text-xs font-medium tracking-[0.16em] uppercase text-[#F4F1EA] transition-colors hover:border-[#F4F1EA] disabled:opacity-50"
-            >
+              className="border border-[#CFC9BC]/40 px-4 py-2 text-xs font-medium tracking-[0.16em] uppercase text-[#F4F1EA] transition-colors hover:border-[#F4F1EA] disabled:opacity-50">
               {loading ? "Memuat..." : "Muat ulang"}
             </button>
             <button
               type="button"
               onClick={() => keluar("")}
-              className="border border-[#CFC9BC]/45 px-4 py-2 text-xs font-medium tracking-[0.16em] uppercase text-[#CFC9BC] transition-colors hover:border-[#E2C15A] hover:text-[#F4F1EA]"
-            >
+              className="border border-[#CFC9BC]/40 px-4 py-2 text-xs font-medium tracking-[0.16em] uppercase text-[#CFC9BC] transition-colors hover:border-[#F3C623] hover:text-[#F4F1EA]">
               Keluar
             </button>
           </div>
@@ -307,14 +308,12 @@ export default function Admin() {
         {notif && (
           <div
             role="status"
-            className={`flex items-center justify-between gap-4 border px-4 py-3 text-sm ${notifClass}`}
-          >
+            className={`flex items-center justify-between gap-4 border px-4 py-3 text-sm ${notifClass}`}>
             <span>{notif.teks}</span>
             <button
               type="button"
               onClick={() => setNotif(null)}
-              className="shrink-0 text-xs font-medium uppercase tracking-wider underline"
-            >
+              className="shrink-0 text-xs font-medium uppercase tracking-wider underline">
               Tutup
             </button>
           </div>

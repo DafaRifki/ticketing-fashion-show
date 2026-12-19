@@ -1,14 +1,16 @@
 import { useMemo, useState } from "react";
 
 function badgeStatusEmail(status) {
-  const upper = String(status || "").trim().toUpperCase();
+  const upper = String(status || "")
+    .trim()
+    .toUpperCase();
   if (upper.startsWith("TERKIRIM")) {
-    return "border-[#1E6B52]/40 bg-[#E6F2EE] text-[#1E6B52]";
+    return "border-[#267457]/35 bg-[#E8F1EC] text-[#267457]";
   }
   if (upper === "GAGAL") {
-    return "border-[#A63429]/40 bg-[#F9EAE8] text-[#A63429]";
+    return "border-[#A63429]/35 bg-[#F8ECE9] text-[#A63429]";
   }
-  return "border-[#B89B5E] bg-[#EFE7D3] text-[#6E541B]";
+  return "border-[#D2B96D] bg-[#F5EEDB] text-[#80631B]";
 }
 
 export default function TabelTiket({
@@ -70,12 +72,12 @@ export default function TabelTiket({
   }
 
   const inputClass =
-    "w-full border border-[#10192B]/25 bg-white px-3 py-2 text-xs text-[#10192B] placeholder:text-[#8C8475] focus:border-[#10192B] focus:outline-none sm:text-sm";
+    "w-full border border-[#10192B]/25 bg-white px-3 py-2 text-xs text-[#10192B] placeholder:text-[#8C8475] focus:border-[#F3C623] focus:outline-none sm:text-sm";
 
   return (
     <section aria-label="Daftar tiket tamu" className="space-y-6">
       {/* Bar Filter & Pencarian */}
-      <div className="grid grid-cols-1 gap-2.5 border border-[#10192B]/20 bg-[#FAF8F3] p-3 md:grid-cols-12 md:gap-3 md:p-4">
+      <div className="grid grid-cols-1 gap-2.5 border border-[#10192B]/15 bg-[#FAF8F3] p-3 md:grid-cols-12 md:gap-3 md:p-4">
         <div className="md:col-span-5">
           <label htmlFor="cari-tamu" className="sr-only">
             Cari nama, email, atau ID kursi
@@ -95,8 +97,7 @@ export default function TabelTiket({
             aria-label="Filter kategori"
             value={filterKategori}
             onChange={(e) => handleFilterKategori(e.target.value)}
-            className={inputClass}
-          >
+            className={inputClass}>
             <option value="Semua">Kategori: Semua</option>
             <option value="Umum">Umum</option>
             <option value="VIP">VIP</option>
@@ -106,8 +107,7 @@ export default function TabelTiket({
             aria-label="Filter status hadir"
             value={filterHadir}
             onChange={(e) => handleFilterHadir(e.target.value)}
-            className={inputClass}
-          >
+            className={inputClass}>
             <option value="Semua">Status: Semua</option>
             <option value="Belum">Belum</option>
             <option value="Hadir">Hadir</option>
@@ -117,8 +117,7 @@ export default function TabelTiket({
             aria-label="Jumlah baris per halaman"
             value={perHalaman}
             onChange={(e) => handlePerHalaman(e.target.value)}
-            className={inputClass}
-          >
+            className={inputClass}>
             <option value={10}>10 / hal</option>
             <option value={20}>20 / hal</option>
             <option value={50}>50 / hal</option>
@@ -127,7 +126,7 @@ export default function TabelTiket({
       </div>
 
       {barisTampil.length === 0 ? (
-        <div className="border border-[#10192B]/20 bg-[#FAF8F3] px-4 py-10 text-center text-sm text-[#6E685C]">
+        <div className="border border-[#10192B]/15 bg-[#FAF8F3] px-4 py-10 text-center text-sm text-[#6E685C]">
           {data.length === 0
             ? "Belum ada peserta terdaftar."
             : "Tidak ada data tamu yang cocok dengan filter saat ini."}
@@ -135,15 +134,14 @@ export default function TabelTiket({
       ) : (
         <>
           {/* Mode Mobile & Tablet: Kartu Peserta */}
-          <div className="divide-y divide-[#10192B]/20 border border-[#10192B]/20 bg-[#FAF8F3] lg:hidden">
+          <div className="divide-y divide-[#10192B]/20 border border-[#10192B]/15 bg-[#FAF8F3] lg:hidden">
             {barisTampil.map((row) => {
               const sibuk = busyId === row.id_kursi;
               const sudahHadir = row.status_hadir === "Hadir";
               return (
                 <article
                   key={row.id_kursi}
-                  className={`space-y-4 p-4 ${sibuk ? "opacity-60" : ""}`}
-                >
+                  className={`space-y-4 p-4 ${sibuk ? "opacity-60" : ""}`}>
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="font-mono text-xs font-bold tracking-wide text-[#10192B]">
@@ -159,10 +157,9 @@ export default function TabelTiket({
                       <span
                         className={`inline-block border px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] uppercase ${
                           sudahHadir
-                            ? "border-[#1E6B52]/50 bg-[#E6F2EE] text-[#1E6B52]"
+                            ? "border-[#267457]/40 bg-[#E8F1EC] text-[#267457]"
                             : "border-[#10192B]/25 bg-[#F4F1EA] text-[#10192B]/75"
-                        }`}
-                      >
+                        }`}>
                         {row.status_hadir}
                       </span>
                       {row.waktu_hadir && (
@@ -187,7 +184,7 @@ export default function TabelTiket({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 border-t border-[#10192B]/10 pt-3">
+                  <div className="grid grid-cols-2 gap-3 border-t border-[#E2C15A]/35 pt-3">
                     <div>
                       <span className="mb-1 block text-[10px] font-semibold tracking-[0.14em] uppercase text-[#6E685C]">
                         Kategori
@@ -199,8 +196,7 @@ export default function TabelTiket({
                         onChange={(e) =>
                           onUbahKategori(row.id_kursi, e.target.value)
                         }
-                        className="w-full border border-[#10192B]/25 bg-white px-2.5 py-1.5 text-xs font-medium text-[#10192B] focus:border-[#10192B] focus:outline-none disabled:opacity-50"
-                      >
+                        className="w-full border border-[#10192B]/25 bg-white px-2.5 py-1.5 text-xs font-medium text-[#10192B] focus:border-[#F3C623] focus:outline-none disabled:opacity-50">
                         <option value="Umum">Umum</option>
                         <option value="VIP">VIP</option>
                       </select>
@@ -211,8 +207,7 @@ export default function TabelTiket({
                         Status Email
                       </span>
                       <span
-                        className={`inline-flex h-[34px] items-center border px-2.5 text-xs font-medium ${badgeStatusEmail(row.status_email)}`}
-                      >
+                        className={`inline-flex h-[34px] items-center border px-2.5 text-xs font-medium ${badgeStatusEmail(row.status_email)}`}>
                         {row.status_email}
                       </span>
                     </div>
@@ -228,8 +223,7 @@ export default function TabelTiket({
                         type="button"
                         disabled={sibuk}
                         onClick={() => onCheckIn(row.id_kursi)}
-                        className="col-span-2 border border-[#1E6B52] bg-[#1E6B52] px-3 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-[#16533F] disabled:opacity-50"
-                      >
+                        className="col-span-2 border border-[#267457] bg-[#267457] px-3 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-[#1D5C45] disabled:opacity-50">
                         Check-in
                       </button>
                     )}
@@ -238,8 +232,7 @@ export default function TabelTiket({
                       type="button"
                       disabled={sibuk}
                       onClick={() => onKirimUlang(row)}
-                      className="border border-[#10192B]/30 bg-white px-3 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#10192B] transition-colors hover:bg-[#F4F1EA] disabled:opacity-50"
-                    >
+                      className="border border-[#10192B]/30 bg-white px-3 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#10192B] transition-colors hover:bg-[#F4F1EA] disabled:opacity-50">
                       Kirim Ulang
                     </button>
 
@@ -247,8 +240,7 @@ export default function TabelTiket({
                       type="button"
                       disabled={sibuk}
                       onClick={() => onHapus(row)}
-                      className="border border-[#A63429] bg-white px-3 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#A63429] transition-colors hover:bg-[#A63429] hover:text-white disabled:opacity-50"
-                    >
+                      className="border border-[#A63429]/75 bg-white px-3 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#A63429] transition-colors hover:bg-[#963027] hover:text-white disabled:opacity-50">
                       Hapus
                     </button>
                   </div>
@@ -258,7 +250,7 @@ export default function TabelTiket({
           </div>
 
           {/* Mode Desktop: Tabel 7 Kolom */}
-          <div className="hidden overflow-x-auto border border-[#10192B]/20 bg-[#FAF8F3] lg:block">
+          <div className="hidden overflow-x-auto border border-[#10192B]/15 bg-[#FAF8F3] lg:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-[#10192B] text-[10px] font-semibold tracking-[0.18em] uppercase text-[#F4F1EA]">
@@ -278,10 +270,9 @@ export default function TabelTiket({
                   return (
                     <tr
                       key={row.id_kursi}
-                      className={`transition-colors hover:bg-[#F4F1EA]/70 ${
+                      className={`transition-colors hover:bg-[#F3C623]/[0.06] ${
                         sibuk ? "opacity-60" : ""
-                      }`}
-                    >
+                      }`}>
                       <td className="whitespace-nowrap px-4 py-3.5 align-middle font-mono">
                         <div className="text-xs font-bold tracking-wide text-[#10192B]">
                           {row.id_kursi}
@@ -316,8 +307,7 @@ export default function TabelTiket({
                           onChange={(e) =>
                             onUbahKategori(row.id_kursi, e.target.value)
                           }
-                          className="border border-[#10192B]/25 bg-white px-2.5 py-1 text-xs font-medium text-[#10192B] focus:border-[#10192B] focus:outline-none disabled:opacity-50"
-                        >
+                          className="border border-[#10192B]/25 bg-white px-2.5 py-1 text-xs font-medium text-[#10192B] focus:border-[#F3C623] focus:outline-none disabled:opacity-50">
                           <option value="Umum">Umum</option>
                           <option value="VIP">VIP</option>
                         </select>
@@ -325,8 +315,7 @@ export default function TabelTiket({
 
                       <td className="whitespace-nowrap px-4 py-3.5 align-middle">
                         <span
-                          className={`inline-block border px-2 py-0.5 text-[11px] font-medium ${badgeStatusEmail(row.status_email)}`}
-                        >
+                          className={`inline-block border px-2 py-0.5 text-[11px] font-medium ${badgeStatusEmail(row.status_email)}`}>
                           {row.status_email}
                         </span>
                       </td>
@@ -335,10 +324,9 @@ export default function TabelTiket({
                         <span
                           className={`inline-block border px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] uppercase ${
                             sudahHadir
-                              ? "border-[#1E6B52]/50 bg-[#E6F2EE] text-[#1E6B52]"
+                              ? "border-[#267457]/40 bg-[#E8F1EC] text-[#267457]"
                               : "border-[#10192B]/25 bg-[#F4F1EA] text-[#10192B]/75"
-                          }`}
-                        >
+                          }`}>
                           {row.status_hadir}
                         </span>
                         {row.waktu_hadir && (
@@ -354,8 +342,7 @@ export default function TabelTiket({
                             type="button"
                             disabled={sibuk}
                             onClick={() => onKirimUlang(row)}
-                            className="border border-[#10192B]/30 bg-white px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#10192B] transition-colors hover:border-[#10192B] hover:bg-[#F4F1EA] disabled:opacity-50"
-                          >
+                            className="border border-[#10192B]/30 bg-white px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#10192B] transition-colors hover:border-[#10192B] hover:bg-[#F4F1EA] disabled:opacity-50">
                             Kirim Ulang
                           </button>
 
@@ -368,8 +355,7 @@ export default function TabelTiket({
                               type="button"
                               disabled={sibuk}
                               onClick={() => onCheckIn(row.id_kursi)}
-                              className="border border-[#1E6B52] bg-[#1E6B52] px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase text-white transition-colors hover:bg-[#16533F] disabled:opacity-50"
-                            >
+                              className="border border-[#267457] bg-[#267457] px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase text-white transition-colors hover:bg-[#1D5C45] disabled:opacity-50">
                               Check-in
                             </button>
                           )}
@@ -383,8 +369,7 @@ export default function TabelTiket({
                             type="button"
                             disabled={sibuk}
                             onClick={() => onHapus(row)}
-                            className="border border-[#A63429] bg-white px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#A63429] transition-colors hover:bg-[#A63429] hover:text-white disabled:opacity-50"
-                          >
+                            className="border border-[#A63429]/75 bg-white px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#A63429] transition-colors hover:bg-[#963027] hover:text-white disabled:opacity-50">
                             Hapus
                           </button>
                         </div>
@@ -399,7 +384,7 @@ export default function TabelTiket({
       )}
 
       {/* Paginasi */}
-      <div className="flex flex-col items-center justify-between gap-3 border border-[#10192B]/20 bg-[#FAF8F3] px-4 py-3 text-xs text-[#4B5262] sm:flex-row sm:px-5">
+      <div className="flex flex-col items-center justify-between gap-3 border border-[#10192B]/15 bg-[#FAF8F3] px-4 py-3 text-xs text-[#4B5262] sm:flex-row sm:px-5">
         <span>
           Menampilkan {hasilFilter.length === 0 ? 0 : mulai + 1}–
           {Math.min(mulai + perHalaman, hasilFilter.length)} dari{" "}
@@ -410,8 +395,7 @@ export default function TabelTiket({
             type="button"
             disabled={halamanAktif <= 1}
             onClick={() => setHalaman((h) => Math.max(1, h - 1))}
-            className="border border-[#10192B]/25 bg-white px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#10192B] transition-colors hover:border-[#10192B] disabled:cursor-not-allowed disabled:opacity-40"
-          >
+            className="border border-[#10192B]/25 bg-white px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#10192B] transition-colors hover:border-[#10192B] disabled:cursor-not-allowed disabled:opacity-40">
             Sebelumnya
           </button>
           <span className="min-w-[3.5rem] text-center font-sans text-xs font-medium tabular-nums text-[#10192B]">
@@ -421,8 +405,7 @@ export default function TabelTiket({
             type="button"
             disabled={halamanAktif >= totalHalaman}
             onClick={() => setHalaman((h) => Math.min(totalHalaman, h + 1))}
-            className="border border-[#10192B]/25 bg-white px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#10192B] transition-colors hover:border-[#10192B] disabled:cursor-not-allowed disabled:opacity-40"
-          >
+            className="border border-[#10192B]/25 bg-white px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#10192B] transition-colors hover:border-[#10192B] disabled:cursor-not-allowed disabled:opacity-40">
             Berikutnya
           </button>
         </div>
