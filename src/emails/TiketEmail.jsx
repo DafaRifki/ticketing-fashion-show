@@ -2,30 +2,51 @@
 
 const F = { fontFamily: "Arial,Helvetica,sans-serif" };
 const S = { fontFamily: "Georgia,'Times New Roman',serif" };
+const M = { fontFamily: "'Courier New',Courier,monospace" };
+
+const WARNA = {
+  outerBg: "#E9E5DC",
+  navy: "#10192B",
+  navyDeep: "#0B1220",
+  gold: "#F3C623",
+  goldSoft: "#594F32", // setara #E2C15A/35 di atas #10192B (aman untuk email client)
+  goldRule: "#6D5F33",
+  ivory: "#F4F1EA",
+  parchment: "#EAE4D7",
+  mutedDark: "#CFC9BC",
+  mutedLight: "#6E685C",
+  bodyLight: "#3F3B34",
+  sandBorder: "#C9C3B5",
+};
 
 function Baris({ label, nilai }) {
-  const garis = { padding: "12px 0", borderBottom: "1px solid #3A3730" };
+  const garis = {
+    padding: "12px 0",
+    borderBottom: `1px solid ${WARNA.goldSoft}`,
+  };
   return (
     <tr>
       <td
         style={{
           ...F,
           ...garis,
-          fontSize: "11px",
+          fontSize: "10px",
+          fontWeight: "bold",
           letterSpacing: "2px",
-          color: "#A8A295",
+          color: WARNA.mutedDark,
           width: "110px",
           verticalAlign: "top",
+          paddingTop: "14px",
         }}>
         {label}
       </td>
       <td
         style={{
-          ...F,
+          ...S,
           ...garis,
-          fontSize: "16px",
+          fontSize: "17px",
           lineHeight: "1.4",
-          color: "#F4F1EA",
+          color: WARNA.ivory,
         }}>
         {nilai}
       </td>
@@ -35,7 +56,7 @@ function Baris({ label, nilai }) {
 
 export default function TiketEmail({ tiket, event, modeTest, emailTest }) {
   return (
-    <div style={{ background: "#E9E5DC", padding: "24px 12px" }}>
+    <div style={{ background: WARNA.outerBg, padding: "24px 12px" }}>
       <table
         role="presentation"
         width="600"
@@ -56,117 +77,203 @@ export default function TiketEmail({ tiket, event, modeTest, emailTest }) {
                   background: "#FFF0C2",
                   color: "#6B4B00",
                   padding: "12px 16px",
-                  fontSize: "13px",
+                  fontSize: "12px",
                   fontWeight: "bold",
+                  letterSpacing: "0.4px",
+                  border: "1px solid #E2C15A",
                 }}>
                 {`EMAIL PENGUJIAN — BUKAN TIKET BERLAKU. Tujuan uji: ${emailTest}`}
               </td>
             </tr>
           )}
+
+          {/* Sapaan singkat */}
           <tr>
             <td
               style={{
                 ...F,
                 padding: "0 0 16px 0",
-                fontSize: "15px",
-                lineHeight: "1.5",
-                color: "#3F3B34",
+                fontSize: "14px",
+                lineHeight: "1.55",
+                color: WARNA.bodyLight,
               }}>
-              {`Halo ${tiket.nama}, pendaftaran Anda tercatat. Ini tiket masuk Anda.`}
+              {`Halo ${tiket.nama}, pendaftaran Anda tercatat. Ini tiket masuk resmi Anda.`}
             </td>
           </tr>
+
+          {/* Kartu Utama — Navy & Gold (selaras dengan Hero Landing Page) */}
           <tr>
-            <td style={{ background: "#111111", padding: "32px" }}>
+            <td
+              style={{
+                background: WARNA.navy,
+                borderTop: `3px solid ${WARNA.gold}`,
+                borderLeft: `1px solid ${WARNA.goldRule}`,
+                borderRight: `1px solid ${WARNA.goldRule}`,
+                padding: "28px 32px 24px 32px",
+              }}>
+              {/* Top bar: Badge Official Event / Tiket Masuk & ID Kursi */}
               <table
                 role="presentation"
                 width="100%"
                 cellPadding="0"
-                cellSpacing="0">
+                cellSpacing="0"
+                style={{
+                  borderBottom: `1px solid ${WARNA.goldSoft}`,
+                }}>
                 <tbody>
                   <tr>
-                    <td
-                      style={{
-                        ...F,
-                        fontSize: "11px",
-                        letterSpacing: "3px",
-                        color: "#CFC9BC",
-                      }}>
-                      TIKET MASUK
+                    <td style={{ paddingBottom: "16px", verticalAlign: "middle" }}>
+                      <span
+                        style={{
+                          ...F,
+                          display: "inline-block",
+                          border: `1px solid ${WARNA.goldRule}`,
+                          background: "#192338",
+                          padding: "5px 10px",
+                          fontSize: "10px",
+                          fontWeight: "bold",
+                          letterSpacing: "2.2px",
+                          color: WARNA.gold,
+                        }}>
+                        TIKET MASUK
+                      </span>
                     </td>
                     <td
                       align="right"
                       style={{
-                        fontFamily: "'Courier New',monospace",
+                        ...M,
+                        paddingBottom: "16px",
+                        verticalAlign: "middle",
                         fontSize: "13px",
-                        color: "#CFC9BC",
+                        fontWeight: "bold",
+                        letterSpacing: "1px",
+                        color: WARNA.ivory,
                       }}>
                       {tiket.id_kursi}
                     </td>
                   </tr>
                 </tbody>
               </table>
+
+              {/* Judul Acara — Editorial Italic Serif */}
               <div
                 style={{
                   ...S,
-                  fontSize: "42px",
-                  lineHeight: "1.05",
-                  color: "#F4F1EA",
-                  margin: "36px 0 20px 0",
+                  fontSize: "38px",
+                  lineHeight: "1.08",
+                  fontStyle: "italic",
+                  fontWeight: "normal",
+                  color: WARNA.ivory,
+                  margin: "28px 0 20px 0",
                 }}>
                 {event.nama}
               </div>
-              <div
-                style={{
-                  width: "48px",
-                  height: "3px",
-                  background: "#C8402F",
-                  marginBottom: "24px",
-                  fontSize: "0",
-                  lineHeight: "0",
-                }}>
-                &nbsp;
-              </div>
+
+              {/* Tema Utama — Garis Vertikal Emas */}
+              {event.subjudul && (
+                <table
+                  role="presentation"
+                  cellPadding="0"
+                  cellSpacing="0"
+                  style={{ margin: "0 0 26px 0" }}>
+                  <tbody>
+                    <tr>
+                      <td
+                        style={{
+                          borderLeft: `2px solid ${WARNA.gold}`,
+                          paddingLeft: "14px",
+                        }}>
+                        <div
+                          style={{
+                            ...F,
+                            fontSize: "10px",
+                            fontWeight: "bold",
+                            letterSpacing: "2.2px",
+                            color: WARNA.mutedDark,
+                          }}>
+                          TEMA UTAMA
+                        </div>
+                        <div
+                          style={{
+                            ...S,
+                            fontSize: "22px",
+                            lineHeight: "1.25",
+                            fontStyle: "italic",
+                            color: WARNA.gold,
+                            marginTop: "4px",
+                          }}>
+                          {`“${event.subjudul}”`}
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              )}
+
+              {/* Detail Acara */}
               <table
                 role="presentation"
                 width="100%"
                 cellPadding="0"
                 cellSpacing="0"
-                style={{ borderTop: "1px solid #3A3730" }}>
+                style={{ borderTop: `1px solid ${WARNA.goldSoft}` }}>
                 <tbody>
                   <Baris label="TANGGAL" nilai={event.tanggal} />
-                  <Baris label="JAM" nilai={event.jam} />
+                  <Baris label="JAM" nilai={`${event.jam} — Selesai`} />
                   <Baris label="VENUE" nilai={event.venue} />
                   <Baris label="ALAMAT" nilai={event.alamat} />
                 </tbody>
               </table>
             </td>
           </tr>
+
+          {/* Potongan Kupon QR — Warm Ivory */}
           <tr>
             <td
               align="center"
               style={{
-                background: "#F4F1EA",
-                borderTop: "2px dashed #8A8578",
-                padding: "28px 24px",
+                background: WARNA.ivory,
+                borderTop: `2px dashed ${WARNA.gold}`,
+                borderLeft: `1px solid ${WARNA.sandBorder}`,
+                borderRight: `1px solid ${WARNA.sandBorder}`,
+                padding: "30px 24px 26px 24px",
               }}>
-              <img
-                src="cid:qr"
-                width="176"
-                height="176"
-                alt="QR tiket"
-                style={{
-                  display: "block",
-                  margin: "0 auto 16px auto",
-                  border: "1px solid #111111",
-                  background: "#ffffff",
-                }}
-              />
+              <table
+                role="presentation"
+                cellPadding="0"
+                cellSpacing="0"
+                style={{ margin: "0 auto 18px auto" }}>
+                <tbody>
+                  <tr>
+                    <td
+                      style={{
+                        background: "#FFFFFF",
+                        border: `1px solid ${WARNA.navy}`,
+                        padding: "8px",
+                      }}>
+                      <img
+                        src="cid:qr"
+                        width="176"
+                        height="176"
+                        alt="QR tiket"
+                        style={{
+                          display: "block",
+                          border: "0",
+                          background: "#FFFFFF",
+                        }}
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
               <div
                 style={{
                   ...F,
-                  fontSize: "11px",
-                  letterSpacing: "3px",
-                  color: "#5C574D",
+                  fontSize: "10px",
+                  fontWeight: "bold",
+                  letterSpacing: "2.4px",
+                  color: WARNA.mutedLight,
                 }}>
                 PEMEGANG TIKET
               </div>
@@ -175,44 +282,68 @@ export default function TiketEmail({ tiket, event, modeTest, emailTest }) {
                   ...S,
                   fontSize: "26px",
                   lineHeight: "1.2",
-                  color: "#111111",
-                  marginTop: "4px",
+                  color: WARNA.navy,
+                  marginTop: "6px",
                 }}>
                 {tiket.nama}
               </div>
               <div
                 style={{
                   ...F,
-                  fontSize: "13px",
-                  color: "#5C574D",
-                  marginTop: "4px",
-                }}>{`${tiket.peran} · 1 orang`}</div>
+                  fontSize: "12px",
+                  letterSpacing: "1px",
+                  color: WARNA.mutedLight,
+                  marginTop: "6px",
+                }}>
+                {`${tiket.peran} · 1 orang · ${tiket.id_kursi}`}
+              </div>
               <div
                 style={{
                   ...F,
-                  fontSize: "14px",
-                  lineHeight: "1.5",
-                  color: "#111111",
-                  marginTop: "16px",
+                  fontSize: "13px",
+                  lineHeight: "1.55",
+                  color: WARNA.navy,
+                  marginTop: "18px",
+                  maxWidth: "420px",
                 }}>
                 Tunjukkan QR ini kepada petugas di pintu masuk. Satu QR hanya
                 berlaku sekali untuk satu orang.
               </div>
             </td>
           </tr>
+
+          {/* Footer Gelap — Selaras dengan Footer Landing Page */}
           <tr>
             <td
               style={{
-                ...F,
-                padding: "16px 0 0 0",
-                fontSize: "13px",
-                lineHeight: "1.5",
-                color: "#3F3B34",
+                background: WARNA.navyDeep,
+                borderTop: `1px solid ${WARNA.goldSoft}`,
+                borderLeft: `1px solid ${WARNA.goldRule}`,
+                borderRight: `1px solid ${WARNA.goldRule}`,
+                borderBottom: `3px solid ${WARNA.gold}`,
+                padding: "18px 24px",
+                textAlign: "center",
               }}>
-              QR tidak tampil? Buka lampiran PNG di email ini dan simpan ke
-              galeri HP. Jangan bagikan tiket ke orang lain.
-              <br />
-              {event.kontak}
+              <div
+                style={{
+                  ...F,
+                  fontSize: "12px",
+                  lineHeight: "1.55",
+                  color: WARNA.parchment,
+                }}>
+                QR tidak tampil? Buka lampiran PNG di email ini dan simpan ke
+                galeri HP. Jangan bagikan tiket ke orang lain.
+              </div>
+              <div
+                style={{
+                  ...F,
+                  fontSize: "11px",
+                  letterSpacing: "1px",
+                  color: WARNA.gold,
+                  marginTop: "10px",
+                }}>
+                {event.kontak}
+              </div>
             </td>
           </tr>
         </tbody>

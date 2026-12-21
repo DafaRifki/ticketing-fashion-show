@@ -13,17 +13,17 @@ const BATCH_EMAIL = 10;
 const SESI_JAM = 12;
 const JEDA_EMAIL_MS = 600;
 const BATAS_KIRIM_MS = 22000; // waitUntil di Workers dibatasi 30 detik
-const DATA_ACARA_FINAL = false; // ubah true hanya setelah data resmi diverifikasi
+const DATA_ACARA_FINAL = true; // data resmi sudah diverifikasi
 
-// Data acara sementara. Ganti dengan data resmi sebelum mengaktifkan PRODUKSI.
 const EVENT = {
-  nama: "Nama Fashion Show Anda",
-  tanggal: "Minggu, 20 Desember 2026",
+  nama: "Rancakarya Mode UIKA 2027",
+  subjudul: "Samsakara Rupa",
+  tanggal: "Sabtu, 30 Januari 2027",
   jam: "18.30 WIB",
-  venue: "Nama Gedung / Ballroom",
-  alamat: "Jl. Contoh No. 123, Jakarta",
-  kontak: "Andi · 081234567890 · panitia@domainanda.com",
-  email: "", // alamat Reply-To resmi
+  venue: "Universitas Ibn Khaldun (UIKA) Bogor",
+  alamat: "Jl. KH. Sholeh Iskandar Km. 2, Kedungbadak, Kota Bogor",
+  kontak: "Panitia Rancakarya Mode · panitia@rancakaryamode.id",
+  email: "", // isi alamat Reply-To resmi jika sudah aktif
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
