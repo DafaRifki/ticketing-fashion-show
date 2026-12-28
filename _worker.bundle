@@ -1,9 +1,9 @@
-------formdata-undici-034127355441
+------formdata-undici-086146464014
 Content-Disposition: form-data; name="metadata"
 
-{"main_module":"functionsWorker-0.48489865729380255.js"}
-------formdata-undici-034127355441
-Content-Disposition: form-data; name="functionsWorker-0.48489865729380255.js"; filename="functionsWorker-0.48489865729380255.js"
+{"main_module":"functionsWorker-0.264841235021151.js"}
+------formdata-undici-086146464014
+Content-Disposition: form-data; name="functionsWorker-0.264841235021151.js"; filename="functionsWorker-0.264841235021151.js"
 Content-Type: application/javascript+module
 
 var __create = Object.create;
@@ -49,7 +49,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 var require_react_production = __commonJS({
   "../node_modules/react/cjs/react.production.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
     var REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal");
     var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
@@ -518,7 +518,7 @@ var require_react_production = __commonJS({
 var require_react = __commonJS({
   "../node_modules/react/index.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     if (true) {
       module.exports = require_react_production();
     } else {
@@ -531,7 +531,7 @@ var require_react = __commonJS({
 var require_react_dom_production = __commonJS({
   "../node_modules/react-dom/cjs/react-dom.production.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     var React = require_react();
     function formatProdErrorMessage(code) {
       var url = "https://react.dev/errors/" + code;
@@ -693,7 +693,7 @@ var require_react_dom_production = __commonJS({
 var require_react_dom = __commonJS({
   "../node_modules/react-dom/index.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     function checkDCE() {
       if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") {
         return;
@@ -721,7 +721,7 @@ var require_react_dom = __commonJS({
 var require_react_dom_server_edge_production = __commonJS({
   "../node_modules/react-dom/cjs/react-dom-server.edge.production.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     var React = require_react();
     var ReactDOM = require_react_dom();
     var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
@@ -6877,7 +6877,7 @@ A.finished.finally(function(){document.__reactViewTransition===A&&(document.__re
 var require_react_dom_server_legacy_browser_production = __commonJS({
   "../node_modules/react-dom/cjs/react-dom-server-legacy.browser.production.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     var React = require_react();
     var ReactDOM = require_react_dom();
     function formatProdErrorMessage(code) {
@@ -12205,7 +12205,7 @@ A.finished.finally(function(){document.__reactViewTransition===A&&(document.__re
 var require_server_edge = __commonJS({
   "../node_modules/react-dom/server.edge.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     var b;
     var l;
     if (true) {
@@ -12419,7 +12419,7 @@ function decodeParameterValueContinuations(header) {
 var textEncoder, base64Chars, base64Lookup, charsetAliases;
 var init_decode_strings = __esm({
   "../node_modules/postal-mime/src/decode-strings.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     textEncoder = new TextEncoder();
     base64Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     base64Lookup = new Uint8Array(256);
@@ -12445,7 +12445,7 @@ var init_decode_strings = __esm({
 var PassThroughDecoder;
 var init_pass_through_decoder = __esm({
   "../node_modules/postal-mime/src/pass-through-decoder.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     init_decode_strings();
     PassThroughDecoder = class {
       static {
@@ -12469,7 +12469,7 @@ var init_pass_through_decoder = __esm({
 var Base64Decoder;
 var init_base64_decoder = __esm({
   "../node_modules/postal-mime/src/base64-decoder.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     init_decode_strings();
     Base64Decoder = class {
       static {
@@ -12515,7 +12515,7 @@ var init_base64_decoder = __esm({
 var VALID_QP_REGEX, QP_SPLIT_REGEX, SOFT_LINE_BREAK_REGEX, PARTIAL_QP_ENDING_REGEX, QPDecoder;
 var init_qp_decoder = __esm({
   "../node_modules/postal-mime/src/qp-decoder.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     init_decode_strings();
     VALID_QP_REGEX = /^=[a-f0-9]{2}$/i;
     QP_SPLIT_REGEX = /(?==[a-f0-9]{2})/i;
@@ -12620,7 +12620,7 @@ var init_qp_decoder = __esm({
 var defaultDecoder, MimeNode;
 var init_mime_node = __esm({
   "../node_modules/postal-mime/src/mime-node.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     init_decode_strings();
     init_pass_through_decoder();
     init_base64_decoder();
@@ -12909,7 +12909,7 @@ var init_mime_node = __esm({
 var htmlEntities, html_entities_default;
 var init_html_entities = __esm({
   "../node_modules/postal-mime/src/html-entities.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     htmlEntities = {
       "&AElig": "\xC6",
       "&AElig;": "\xC6",
@@ -15369,7 +15369,7 @@ function formatHtmlHeader(message) {
 }
 var init_text_format = __esm({
   "../node_modules/postal-mime/src/text-format.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     init_html_entities();
     __name(decodeHTMLEntities, "decodeHTMLEntities");
     __name(escapeHtml, "escapeHtml");
@@ -15578,7 +15578,7 @@ function addressParser(str, options) {
 var Tokenizer, MAX_NESTED_GROUP_DEPTH, address_parser_default;
 var init_address_parser = __esm({
   "../node_modules/postal-mime/src/address-parser.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     init_decode_strings();
     __name(_handleAddress, "_handleAddress");
     Tokenizer = class {
@@ -15717,7 +15717,7 @@ function base64ArrayBuffer(arrayBuffer) {
 }
 var init_base64_encoder = __esm({
   "../node_modules/postal-mime/src/base64-encoder.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     __name(base64ArrayBuffer, "base64ArrayBuffer");
   }
 });
@@ -15738,7 +15738,7 @@ function parseLimitOption(value, defaultValue, name) {
 var MAX_NESTING_DEPTH, MAX_HEADERS_SIZE, MAX_RFC822_NESTING_DEPTH, PostalMime;
 var init_postal_mime = __esm({
   "../node_modules/postal-mime/src/postal-mime.js"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     init_mime_node();
     init_text_format();
     init_address_parser();
@@ -16210,7 +16210,7 @@ var init_postal_mime = __esm({
 var require_base64 = __commonJS({
   "../node_modules/@stablelib/base64/lib/base64.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     var __extends = exports && exports.__extends || /* @__PURE__ */ (function() {
       var extendStatics = /* @__PURE__ */ __name(function(d, b) {
         extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
@@ -16430,7 +16430,7 @@ var require_base64 = __commonJS({
 // ../node_modules/fast-sha256/sha256.js
 var require_sha256 = __commonJS({
   "../node_modules/fast-sha256/sha256.js"(exports, module) {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     (function(root, factory) {
       var exports2 = {};
       factory(exports2);
@@ -16864,7 +16864,7 @@ var require_sha256 = __commonJS({
 var require_timing_safe_equal = __commonJS({
   "../node_modules/standardwebhooks/dist/timing_safe_equal.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.timingSafeEqual = timingSafeEqual;
     function assert(expr, msg = "") {
@@ -16901,7 +16901,7 @@ var require_timing_safe_equal = __commonJS({
 var require_dist = __commonJS({
   "../node_modules/standardwebhooks/dist/index.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Webhook = exports.WebhookVerificationError = void 0;
     var base64 = require_base64();
@@ -17288,7 +17288,7 @@ function isDebugEnabled() {
 var import_standardwebhooks, version, ApiKeys, AutomationRuns, TRIGGER_FIELDS, SEND_EMAIL_FIELDS, WAIT_FOR_EVENT_FIELDS, CONTACT_UPDATE_FIELDS, ADD_TO_SEGMENT_FIELDS, Automations, Batch$1, Broadcasts, DOT_SEGMENT, ContactProperties, ContactImports, ContactSegments, ContactTopics, Contacts, DomainClaims, Forge, Domains, Attachments$1, Attachments, Receiving, Emails, Events$1, missingInboxError, InboxAgent, InboxDrafts, InboxLabels, InboxThreadEmails, InboxThreadLabels, InboxThreads, Inboxes, Logs, OAuthGrants, Segments, Batch, missingIdentifierError, Suppressions, ChainableTemplateResult, Templates, Topics, Usage, Attempts, Events, Webhooks, defaultBaseUrl, defaultUserAgent, Resend;
 var init_dist = __esm({
   "../node_modules/resend/dist/index.mjs"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     init_postal_mime();
     import_standardwebhooks = __toESM(require_dist(), 1);
     version = "6.44.0";
@@ -18924,7 +18924,7 @@ var init_dist = __esm({
 var require_react_jsx_runtime_production = __commonJS({
   "../node_modules/react/cjs/react-jsx-runtime.production.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
     var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
     function jsxProd(type, config, maybeKey) {
@@ -18956,7 +18956,7 @@ var require_react_jsx_runtime_production = __commonJS({
 var require_jsx_runtime = __commonJS({
   "../node_modules/react/jsx-runtime.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     if (true) {
       module.exports = require_react_jsx_runtime_production();
     } else {
@@ -19422,7 +19422,7 @@ function TiketEmail({ tiket, event, modeTest, emailTest }) {
 var import_jsx_runtime, F, S, M, WARNA;
 var init_TiketEmail = __esm({
   "../src/emails/TiketEmail.jsx"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
     F = { fontFamily: "Arial,Helvetica,sans-serif" };
     S = { fontFamily: "Georgia,'Times New Roman',serif" };
@@ -19691,16 +19691,14 @@ async function simpan_(env, orang) {
 }
 function modeEmail_(env) {
   return {
-    mode: env.MODE_EMAIL || "TEST",
-    emailTest: bersih_(
-      env.EMAIL_TEST || "dafarifki968@gmail.com"
-    ).toLowerCase()
+    mode: bersih_(env.MODE_EMAIL).toUpperCase(),
+    emailTest: bersih_(env.EMAIL_TEST).toLowerCase()
   };
 }
 function validasiModeEmail_(env) {
   const { mode, emailTest } = modeEmail_(env);
   if (mode !== "TEST" && mode !== "PRODUKSI") {
-    throw new Error("MODE_EMAIL harus bernilai 'TEST' atau 'PRODUKSI'.");
+    throw new Error("MODE_EMAIL wajib diisi eksplisit: 'TEST' atau 'PRODUKSI'.");
   }
   if (!env.RESEND_API_KEY || !env.SENDER_EMAIL) {
     throw new Error("RESEND_API_KEY dan SENDER_EMAIL wajib diisi.");
@@ -19923,7 +19921,7 @@ async function hapusTiket_(d, { env }) {
 var import_server, import_jsx_runtime2, KUOTA_TOTAL, MAKS_UNDANGAN, PREFIX_ID, TZ, BATCH_EMAIL, SESI_JAM, JEDA_EMAIL_MS, BATAS_KIRIM_MS, DATA_ACARA_FINAL, EVENT, EMAIL_RE, enc, tidur_;
 var init_EmailRouter = __esm({
   "api/EmailRouter.jsx"() {
-    init_functionsRoutes_0_2596720665441866();
+    init_functionsRoutes_0_7070078743247578();
     import_server = __toESM(require_server_edge(), 1);
     init_dist();
     init_TiketEmail();
@@ -20007,10 +20005,10 @@ var init_EmailRouter = __esm({
   }
 });
 
-// ../.wrangler/tmp/pages-ctcaLC/functionsRoutes-0.2596720665441866.mjs
+// ../.wrangler/tmp/pages-3Ms1Gn/functionsRoutes-0.7070078743247578.mjs
 var routes;
-var init_functionsRoutes_0_2596720665441866 = __esm({
-  "../.wrangler/tmp/pages-ctcaLC/functionsRoutes-0.2596720665441866.mjs"() {
+var init_functionsRoutes_0_7070078743247578 = __esm({
+  "../.wrangler/tmp/pages-3Ms1Gn/functionsRoutes-0.7070078743247578.mjs"() {
     init_EmailRouter();
     init_EmailRouter();
     routes = [
@@ -20033,10 +20031,10 @@ var init_functionsRoutes_0_2596720665441866 = __esm({
 });
 
 // ../node_modules/wrangler/templates/pages-template-worker.ts
-init_functionsRoutes_0_2596720665441866();
+init_functionsRoutes_0_7070078743247578();
 
 // ../node_modules/path-to-regexp/dist.es2015/index.js
-init_functionsRoutes_0_2596720665441866();
+init_functionsRoutes_0_7070078743247578();
 function lexer(str) {
   var tokens = [];
   var i = 0;
@@ -20558,4 +20556,4 @@ react/cjs/react-jsx-runtime.production.js:
    *)
 */
 
-------formdata-undici-034127355441--
+------formdata-undici-086146464014--

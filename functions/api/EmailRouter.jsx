@@ -355,17 +355,15 @@ async function simpan_(env, orang) {
 // ===== Antrean email =====
 function modeEmail_(env) {
   return {
-    mode: env.MODE_EMAIL || "TEST",
-    emailTest: bersih_(
-      env.EMAIL_TEST || "dafarifki968@gmail.com",
-    ).toLowerCase(),
+    mode: bersih_(env.MODE_EMAIL).toUpperCase(),
+    emailTest: bersih_(env.EMAIL_TEST).toLowerCase(),
   };
 }
 
 function validasiModeEmail_(env) {
   const { mode, emailTest } = modeEmail_(env);
   if (mode !== "TEST" && mode !== "PRODUKSI") {
-    throw new Error("MODE_EMAIL harus bernilai 'TEST' atau 'PRODUKSI'.");
+    throw new Error("MODE_EMAIL wajib diisi eksplisit: 'TEST' atau 'PRODUKSI'.");
   }
   if (!env.RESEND_API_KEY || !env.SENDER_EMAIL) {
     throw new Error("RESEND_API_KEY dan SENDER_EMAIL wajib diisi.");
