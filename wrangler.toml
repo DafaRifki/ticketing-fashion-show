@@ -7,3 +7,6 @@ pages_build_output_dir = "dist"
 binding = "DB"
 database_name = "fs-tiket"
 database_id = "01dd8eae-9607-4e7a-ac61-0de4c4bd668a"
+
+[vars]
+MODE_EMAIL = "PRODUKSI"
