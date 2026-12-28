@@ -19,11 +19,33 @@ const EVENT = {
   nama: "Rancakarya Mode UIKA 2027",
   subjudul: "Samsakara Rupa",
   tanggal: "Sabtu, 30 Januari 2027",
-  jam: "18.30 WIB",
+  jam: "10.00–18.30 WIB",
   venue: "Universitas Ibn Khaldun (UIKA) Bogor",
   alamat: "Jl. KH. Sholeh Iskandar Km. 2, Kedungbadak, Kota Bogor",
   kontak: "Panitia Rancakarya Mode · panitia@rancakaryamode.id",
   email: "", // isi alamat Reply-To resmi jika sudah aktif
+  rundown: [
+    {
+      jam: "10.00–11.00",
+      label: "PRE-EVENT",
+      acara: "Seminar Sustainable Fashion",
+    },
+    {
+      jam: "12.00–16.30",
+      label: "MAIN EVENT",
+      acara: "Rancakarya Mode UIKA Fashion Show",
+    },
+    {
+      jam: "17.00–18.30",
+      label: "CLOSING PERFORMANCE",
+      acara: "Art Performance",
+    },
+    {
+      jam: "07.00–18.30",
+      label: "SPECIAL AREA",
+      acara: "Bazar UMKM",
+    },
+  ],
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -460,6 +482,13 @@ async function kirimTiket_(env, t) {
     />,
   ).replace(/<link rel="preload"[^>]*>/g, "");
 
+  const teksRundown = Array.isArray(EVENT.rundown)
+    ? "\n\nRangkaian Acara:\n" +
+      EVENT.rundown.map(
+        (item) => `- ${item.jam} | ${item.label}: ${item.acara}`,
+      ).join("\n")
+    : "";
+
   const text =
     (modeTest ? "[EMAIL PENGUJIAN - BUKAN TIKET BERLAKU]\n\n" : "") +
     `Halo ${t.nama},\n\n` +
@@ -467,8 +496,9 @@ async function kirimTiket_(env, t) {
     `ID Tiket: ${t.id_kursi}\n` +
     `Tanggal: ${EVENT.tanggal}, ${EVENT.jam}\n` +
     `Venue: ${EVENT.venue}\n` +
-    `Alamat: ${EVENT.alamat}\n\n` +
-    "Tunjukkan QR code pada email ini kepada petugas di pintu masuk.\n" +
+    `Alamat: ${EVENT.alamat}` +
+    teksRundown +
+    "\n\nTunjukkan QR code pada email ini kepada petugas di pintu masuk.\n" +
     `Kontak panitia: ${EVENT.kontak}` +
     (modeTest
       ? `\n\n=== EMAIL PENGUJIAN: BUKAN TIKET BERLAKU ===\nAlamat peserta tujuan asli: ${t.email}`

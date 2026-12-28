@@ -219,11 +219,85 @@ export default function TiketEmail({ tiket, event, modeTest, emailTest }) {
                 style={{ borderTop: `1px solid ${WARNA.goldSoft}` }}>
                 <tbody>
                   <Baris label="TANGGAL" nilai={event.tanggal} />
-                  <Baris label="JAM" nilai={`${event.jam} — Selesai`} />
+                  <Baris label="JAM" nilai={event.jam} />
                   <Baris label="VENUE" nilai={event.venue} />
                   <Baris label="ALAMAT" nilai={event.alamat} />
                 </tbody>
               </table>
+
+              {/* Ringkasan Rangkaian Acara */}
+              {Array.isArray(event.rundown) && event.rundown.length > 0 && (
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellPadding="0"
+                  cellSpacing="0"
+                  style={{ marginTop: "22px" }}>
+                  <tbody>
+                    <tr>
+                      <td
+                        colSpan="2"
+                        style={{
+                          ...F,
+                          paddingBottom: "10px",
+                          fontSize: "10px",
+                          fontWeight: "bold",
+                          letterSpacing: "2.2px",
+                          color: WARNA.gold,
+                        }}>
+                        RANGKAIAN ACARA
+                      </td>
+                    </tr>
+                    {event.rundown.map((item, idx) => {
+                      const isMain = item.label?.toUpperCase() === "MAIN EVENT";
+                      return (
+                        <tr key={idx}>
+                          <td
+                            style={{
+                              ...M,
+                              width: "110px",
+                              verticalAlign: "top",
+                              padding: "8px 10px 8px 0",
+                              borderTop: `1px solid ${WARNA.goldSoft}`,
+                              fontSize: "11px",
+                              fontWeight: "bold",
+                              color: isMain ? WARNA.gold : WARNA.mutedDark,
+                            }}>
+                            {item.jam}
+                          </td>
+                          <td
+                            style={{
+                              verticalAlign: "top",
+                              padding: "8px 0",
+                              borderTop: `1px solid ${WARNA.goldSoft}`,
+                            }}>
+                            <div
+                              style={{
+                                ...F,
+                                fontSize: "9px",
+                                fontWeight: "bold",
+                                letterSpacing: "1.6px",
+                                color: isMain ? WARNA.gold : WARNA.mutedDark,
+                              }}>
+                              {item.label}
+                            </div>
+                            <div
+                              style={{
+                                ...S,
+                                fontSize: "15px",
+                                lineHeight: "1.35",
+                                color: WARNA.ivory,
+                                marginTop: "2px",
+                              }}>
+                              {item.acara}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
             </td>
           </tr>
 

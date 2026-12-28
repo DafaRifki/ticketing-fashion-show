@@ -32,7 +32,7 @@ export default function InfoAcara() {
           </p>
           {jamAcara && (
             <p className="mt-1 font-mono text-xs font-medium text-[#4F4A41] sm:text-sm">
-              Pukul {jamAcara} — Selesai
+              Pukul {jamAcara}
             </p>
           )}
         </div>
