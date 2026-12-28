@@ -1,6 +1,13 @@
 import { EVENT_CONFIG } from "../../config/event";
 
 export default function Rundown() {
+  const jadwalUtama = EVENT_CONFIG.rundown.filter(
+    (item) => item.label?.toUpperCase() !== "SPECIAL AREA",
+  );
+  const specialArea = EVENT_CONFIG.rundown.filter(
+    (item) => item.label?.toUpperCase() === "SPECIAL AREA",
+  );
+
   return (
     <div className="space-y-6">
       <div>
@@ -13,51 +20,73 @@ export default function Rundown() {
       </div>
 
       <div className="divide-y divide-[#111111]/15 border-y border-[#111111]/15">
-        {EVENT_CONFIG.rundown.map((item, idx) => {
-          const nilaiString = Object.values(item).filter(
-            (v) => typeof v === "string" && v.trim() !== "",
-          );
-          const waktuItem =
-            item.jam ||
-            item.pukul ||
-            item.waktu ||
-            nilaiString.find((v) => /^\d{1,2}[.:]\d{2}/.test(v.trim())) ||
-            "";
-          const judulItem =
-            item.acara ||
-            item.judul ||
-            item.kegiatan ||
-            item.aktivitas ||
-            item.nama ||
-            nilaiString.find((v) => v !== waktuItem) ||
-            "";
-          const ketItem =
-            item.keterangan ||
-            item.deskripsi ||
-            item.detail ||
-            nilaiString.find((v) => v !== waktuItem && v !== judulItem) ||
-            "";
+        {jadwalUtama.map((item, idx) => {
+          const isMain = item.label?.toUpperCase() === "MAIN EVENT";
 
           return (
             <div
               key={idx}
-              className="flex flex-col py-3.5 sm:flex-row sm:items-baseline sm:gap-6 sm:py-4"
+              className={`flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:gap-8 sm:py-5 ${
+                isMain
+                  ? "border-l-2 border-l-[#C99B1D] bg-[#EFEADD]/70 pl-4 pr-3 sm:pl-5 sm:pr-4"
+                  : ""
+              }`}
             >
-              <span className="font-mono text-xs font-semibold tracking-wider text-[#8C6D1F] sm:w-20 sm:shrink-0 sm:text-sm">
-                {waktuItem}
+              <span className="whitespace-nowrap font-mono text-xs font-semibold tracking-wider text-[#8C6D1F] sm:w-32 sm:shrink-0 sm:text-sm">
+                {item.jam}
               </span>
-              <div className="mt-1 sm:mt-0">
-                <p className="text-sm font-medium text-[#111111] sm:text-base">
-                  {judulItem}
+              <div className="min-w-0">
+                {item.label && (
+                  <span
+                    className={`inline-block text-[10px] font-semibold tracking-[0.2em] uppercase ${
+                      isMain
+                        ? "bg-[#10192B] px-2 py-0.5 text-[#F3C623]"
+                        : "text-[#6E685C]"
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                )}
+                <p
+                  className={`font-editorial mt-1 text-lg leading-snug text-[#111111] sm:text-xl ${
+                    isMain ? "font-medium" : "font-normal"
+                  }`}
+                >
+                  {item.acara}
                 </p>
-                {ketItem && (
-                  <p className="mt-0.5 text-xs text-[#4F4A41]">{ketItem}</p>
+                {item.keterangan && (
+                  <p className="mt-0.5 text-xs text-[#4F4A41]">
+                    {item.keterangan}
+                  </p>
                 )}
               </div>
             </div>
           );
         })}
       </div>
+
+      {specialArea.length > 0 && (
+        <div className="border border-[#C9C3B5] bg-[#10192B] p-4 text-[#F4F1EA] sm:p-5">
+          {specialArea.map((item, idx) => (
+            <div
+              key={idx}
+              className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-8"
+            >
+              <span className="whitespace-nowrap font-mono text-xs font-semibold tracking-wider text-[#F3C623] sm:w-32 sm:shrink-0 sm:text-sm">
+                {item.jam}
+              </span>
+              <div className="min-w-0">
+                <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-[#CFC9BC]">
+                  {item.label}
+                </span>
+                <p className="font-editorial mt-0.5 text-lg font-normal text-[#F4F1EA] sm:text-xl">
+                  {item.acara}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
