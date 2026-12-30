@@ -606,12 +606,25 @@ async function kirimUlang_(d, context) {
   if (baru && (!EMAIL_RE.test(baru) || baru.length > 254)) {
     return gagal_("INPUT_TIDAK_VALID", "Email tidak valid");
   }
-  const res = await context.env.DB.prepare(
-    `UPDATE tamu SET status_email = 'Antri', email = COALESCE(NULLIF(?1, ''), email)
-     WHERE id_kursi = ?2 AND deleted_at IS NULL`,
-  )
-    .bind(baru, bersih_(d.id_kursi))
-    .run();
+  let res;
+  try {
+    res = await context.env.DB.prepare(
+      `UPDATE tamu SET status_email = 'Antri', email = COALESCE(NULLIF(?1, ''), email)
+       WHERE id_kursi = ?2 AND deleted_at IS NULL`,
+    )
+      .bind(baru, bersih_(d.id_kursi))
+      .run();
+  } catch (err) {
+    const msg = `${err?.message || ""} ${err?.cause?.message || ""} ${err}`;
+    if (/UNIQUE constraint failed/i.test(msg)) {
+      return gagal_(
+        "EMAIL_SUDAH_TERDAFTAR",
+        "Email sudah dipakai pemesan aktif lain",
+      );
+    }
+    throw err;
+  }
+
   if (!res.meta.changes)
     return gagal_("TIDAK_DITEMUKAN", "Tiket tidak ditemukan");
   jadwalkanKirim_(context);
