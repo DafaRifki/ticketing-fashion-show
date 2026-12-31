@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Resend } from "resend";
 import { Buffer } from "node:buffer";
 import TiketEmail from "../../src/emails/TiketEmail.jsx";
+import { buatQrPngBase64 } from "../../src/lib/qrPng.js";
+
 
 // ===== Konfigurasi =====
 const KUOTA_TOTAL = 400;
@@ -462,12 +464,8 @@ async function kirimTiket_(env, t) {
   const modeTest = mode === "TEST";
   if (!t.qr_token) throw new Error("qr_token kosong untuk " + t.id_kursi);
 
-  const resp = await fetch(
-    "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=" +
-      encodeURIComponent(t.qr_token),
-  );
-  if (!resp.ok) throw new Error("Gagal mengambil QR: HTTP " + resp.status);
-  const qr = Buffer.from(await resp.arrayBuffer()).toString("base64");
+  const qr = buatQrPngBase64(t.qr_token);
+
   const namaFile = `tiket-${t.id_kursi}.png`;
 
   // React menambahkan <link rel="preload"> untuk <img>; dibuang agar HTML sama dengan aslinya.
