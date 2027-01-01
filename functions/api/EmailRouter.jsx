@@ -304,10 +304,14 @@ async function simpan_(env, orang) {
   const n = await jumlahTamu_(env);
   const penuh = cekSisa_(n, jumlah);
   if (penuh) return penuh;
+    const daftarEmail = orang.map((o) =>
+    String(o.email || "").trim().toLowerCase(),
+  );
+  const tempat = daftarEmail.map(() => "?").join(", ");
   const sudah = await env.DB.prepare(
-    "SELECT 1 FROM tamu WHERE peran = 'Pemesan' AND lower(email) = ? AND deleted_at IS NULL",
+    `SELECT 1 FROM tamu WHERE lower(email) IN (${tempat}) AND deleted_at IS NULL LIMIT 1`,
   )
-    .bind(orang[0].email)
+    .bind(...daftarEmail)
     .first();
   if (sudah) return sudahAda;
 
@@ -338,8 +342,8 @@ async function simpan_(env, orang) {
   try {
     await env.DB.batch([insert, naikkan]);
   } catch (err) {
-    if (String(err?.message).includes("idx_tamu_email_pemesan"))
-      return sudahAda;
+    const msg = `${err?.message || ""} ${err?.cause?.message || ""} ${err}`;
+    if (msg.includes("idx_tamu_email_aktif")) return sudahAda;
     throw err;
   }
 
@@ -617,7 +621,7 @@ async function kirimUlang_(d, context) {
     if (/UNIQUE constraint failed/i.test(msg)) {
       return gagal_(
         "EMAIL_SUDAH_TERDAFTAR",
-        "Email sudah dipakai pemesan aktif lain",
+        "Email sudah dipakai peserta aktif lain",
       );
     }
     throw err;

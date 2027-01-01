@@ -15,8 +15,8 @@ CREATE TABLE IF NOT EXISTS tamu (
 );
 
 CREATE INDEX IF NOT EXISTS idx_tamu_status_email ON tamu (status_email);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_tamu_email_pemesan
-  ON tamu (lower(email)) WHERE peran = 'Pemesan' AND deleted_at IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_tamu_email_aktif
+  ON tamu (lower(email)) WHERE deleted_at IS NULL;
 
 CREATE TABLE IF NOT EXISTS admin (
   username   TEXT PRIMARY KEY,

@@ -6,7 +6,7 @@ const PETA_ERROR = {
   DITUTUP: "Pendaftaran sudah ditutup karena kuota penuh.",
   INPUT_TIDAK_VALID: "Periksa kembali isian formulir Anda.",
   TERLALU_CEPAT: "Tunggu sebentar sebelum mengirim pendaftaran lagi.",
-  EMAIL_SUDAH_TERDAFTAR: "Email pemesan ini sudah terdaftar sebelumnya.",
+  EMAIL_SUDAH_TERDAFTAR: "Email ini sudah terdaftar pada tiket aktif lain.",
   TIDAK_DITEMUKAN: "Data tiket tidak ditemukan.",
   TIDAK_VALID: "Kode tiket tidak valid atau tidak ditemukan.",
 };
